@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>14–0 · The Perfect Season</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A1A12;
+  --panel:#10261B;
+  --panel2:#0D2016;
+  --line:#1E3A2B;
+  --ink:#F2EFE4;
+  --dim:#8FA697;
+  --amber:#FFB53A;
+  --amber-deep:#D98F1E;
+  --red:#C4452F;
+  --gold:#E8C56A;
+  --disp:'Saira Condensed',system-ui,sans-serif;
+  --body:'Inter',-apple-system,system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#050D09}
+body{
+  font-family:var(--body);color:var(--ink);background:var(--bg);
+  min-height:100vh;min-height:100dvh;
+  background-image:
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(255,181,58,.07), transparent 60%),
+    repeating-linear-gradient(90deg, transparent 0 64px, rgba(255,255,255,.012) 64px 128px);
+}
+.app{max-width:440px;margin:0 auto;padding:0 18px calc(28px + env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.on{display:flex}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+/* ---------- shared ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0 10px}
+.wordmark{font-family:var(--disp);font-weight:800;font-size:22px;letter-spacing:.06em;color:var(--ink)}
+.wordmark em{font-style:normal;color:var(--amber)}
+.chip{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.btn{
+  display:block;width:100%;text-align:center;border-radius:14px;padding:16px;
+  font-weight:700;font-size:16px;letter-spacing:.01em;
+  background:var(--amber);color:#1B1405;
+  box-shadow:0 6px 24px rgba(255,181,58,.22);
+  transition:transform .12s ease, box-shadow .12s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:transparent;color:var(--dim);box-shadow:none;border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.4;box-shadow:none}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--amber)}
+.h-title{font-family:var(--disp);font-weight:700;font-size:32px;line-height:1.05;margin-top:2px}
+
+/* ---------- home ---------- */
+#home .hero{padding:30px 0 6px;text-align:center}
+.big-record{
+  font-family:var(--disp);font-weight:800;line-height:.9;
+  font-size:clamp(92px,28vw,126px);letter-spacing:.01em;color:var(--ink);
+  text-shadow:0 0 60px rgba(255,181,58,.25);
+}
+.big-record .dash{color:var(--amber)}
+.hero-sub{margin-top:14px;color:var(--dim);font-size:14.5px;line-height:1.55;max-width:34ch;margin-left:auto;margin-right:auto}
+.hero-sub b{color:var(--ink);font-weight:600}
+.modes{margin-top:26px;display:flex;flex-direction:column;gap:12px}
+.mode-card{
+  text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  display:flex;align-items:center;gap:16px;
+  transition:transform .12s ease,border-color .12s ease;
+}
+.mode-card:active{transform:scale(.985)}
+.mode-num{font-family:var(--disp);font-weight:800;font-size:38px;color:var(--amber);min-width:74px;line-height:1}
+.mode-name{font-weight:700;font-size:16px}
+.mode-desc{color:var(--dim);font-size:13px;margin-top:3px;line-height:1.45}
+.rules{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.rules div{font-size:12.5px;color:var(--dim);line-height:1.6;display:flex;gap:9px}
+.rules b{color:var(--ink);font-weight:600}
+.rules .r-ic{color:var(--amber)}
+.footnote{margin-top:auto;padding-top:24px;text-align:center;color:#4D6455;font-size:11.5px;line-height:1.6}
+
+/* ---------- draft ---------- */
+.draft-head{padding:6px 0 14px}
+.draft-meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:600;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+.pill b{color:var(--ink)}
+.pill.warn b{color:var(--amber)}
+.xi-strip{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin-bottom:16px}
+.xi-dot{height:5px;border-radius:3px;background:var(--line)}
+.xi-dot.done{background:var(--amber)}
+.xi-dot.now{background:var(--ink);animation:pulse 1.4s ease infinite}
+@keyframes pulse{50%{opacity:.35}}
+.squad-card{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(165deg,var(--panel),var(--panel2));
+  animation:dealIn .38s cubic-bezier(.2,.9,.3,1.15);
+}
+@keyframes dealIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.squad-top{padding:16px 18px 13px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.squad-name{font-family:var(--disp);font-weight:700;font-size:24px;letter-spacing:.01em}
+.squad-year{font-family:var(--disp);font-weight:800;font-size:24px;color:var(--amber)}
+.squad-tag{font-size:11.5px;color:var(--dim);padding:0 18px 12px;margin-top:-6px}
+.players{max-height:44vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.p-row{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:12px 18px;border-bottom:1px solid rgba(30,58,43,.55);
+}
+.p-row:last-child{border-bottom:none}
+.p-row:active{background:rgba(255,181,58,.08)}
+.p-hand{
+  font-family:var(--disp);font-weight:800;font-size:15px;min-width:40px;height:40px;
+  display:flex;align-items:center;justify-content:center;border-radius:10px;
+  background:var(--bg);border:1px solid var(--line);color:var(--dim);
+}
+.p-name{font-weight:600;font-size:15px}
+.p-scout{font-size:11.5px;color:var(--dim);margin-top:2px;letter-spacing:.02em;line-height:1.4}
+.p-ov{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:3px 6px;flex-shrink:0}
+.draft-actions{display:flex;gap:10px;margin-top:14px}
+.draft-actions .btn{flex:1}
+
+/* ---------- difficulty + vs ---------- */
+.diff-row{display:flex;gap:8px;margin-top:20px;justify-content:center}
+.diff-chip{
+  font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--dim);
+}
+.diff-chip.on{background:var(--amber);border-color:var(--amber);color:#1B1405}
+.diff-chip.imp.on{background:var(--red);border-color:var(--red);color:var(--ink)}
+.diff-note{text-align:center;font-size:11.5px;color:var(--dim);margin-top:8px;min-height:14px}
+.handoff-body{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:20px 0}
+.handoff-emoji{font-size:52px}
+.handoff-title{font-family:var(--disp);font-weight:800;font-size:40px;margin-top:12px}
+.handoff-sub{color:var(--dim);font-size:14.5px;line-height:1.6;max-width:32ch;margin:12px auto 0}
+.log-wrap{margin-top:14px}
+.log-cards{display:none;flex-direction:column;gap:8px;margin-top:10px}
+.log-cards.open{display:flex}
+
+/* ---------- team field map ---------- */
+.fieldmap{
+  position:relative;border-radius:46%/38%;overflow:hidden;
+  background: radial-gradient(ellipse at 50% 42%, #1d5636 0%, #17432a 48%, #102c1d 100%);
+  border:1px solid var(--line);
+  padding:16px 8px 18px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:6px;
+  min-height:430px;margin-top:14px;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.35);
+}
+.fieldmap::before{  /* pitch strip */
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:52px;height:150px;border-radius:8px;
+  background:linear-gradient(180deg,#a8935f,#8f7c4e);opacity:.28;
+}
+.fieldmap::after{   /* 30-yard ring */
+  content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:72%;height:64%;border:1.5px dashed rgba(255,255,255,.12);border-radius:50%;
+}
+.fm-row{display:flex;justify-content:center;gap:8px;position:relative;z-index:2;flex-wrap:nowrap}
+.fm-slot{
+  position:relative;min-width:88px;max-width:104px;flex:0 1 auto;
+  background:rgba(8,20,13,.82);border:1px solid rgba(255,255,255,.14);
+  border-radius:10px;padding:7px 8px 6px;text-align:center;
+  backdrop-filter:blur(2px);animation:pop .25s ease;
+  border-top-width:3px;overflow:hidden;
+}
+.fm-slot.ph{background:rgba(8,20,13,.35);border-style:dashed;border-color:rgba(255,255,255,.16)}
+.fm-slot.ph .fm-name{color:rgba(255,255,255,.28);font-weight:600}
+.fm-role{font-size:8.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.fm-name{font-size:11px;font-weight:700;color:var(--ink);margin-top:2px;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-meta{font-size:9px;color:var(--dim);margin-top:2px;font-variant-numeric:tabular-nums}
+.fm-badge{
+  position:absolute;top:-7px;right:-6px;z-index:3;
+  font-size:9px;font-weight:800;border-radius:50%;width:19px;height:19px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--amber);color:#12100a;box-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+.fm-badge.vc{background:#cfd8d1;font-size:8px}
+.fm-slot.fm-fire{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.fm-slot.fm-good{border-color:var(--amber)}
+.fm-slot.fm-bad{border-color:var(--red)}
+.fm-wrap-draft{display:block;margin-top:12px}
+.fm-wrap-draft.closed{display:none}
+.fieldmap.compact{min-height:330px;padding:12px 6px 14px;gap:4px}
+.fieldmap.compact .fm-slot{min-width:78px;max-width:94px;padding:5px 6px 5px}
+.fieldmap.compact .fm-name{font-size:10px}
+.fieldmap.compact::before{width:42px;height:118px}
+.fm-cap-note{text-align:center;font-size:10.5px;color:var(--dim);margin-top:8px;letter-spacing:.04em}
+
+/* ---------- pvp picker / rooms ---------- */
+.owner-tag{font-size:9px;font-weight:800;letter-spacing:.08em;border-radius:5px;padding:2px 5px;background:rgba(255,181,58,.16);color:var(--amber);margin-left:6px}
+.owner-tag.alt{background:rgba(143,166,151,.18);color:var(--dim)}
+.room-code-big{font-family:var(--disp);font-weight:800;font-size:52px;letter-spacing:.2em;text-align:center;color:var(--amber);margin:14px 0 4px}
+.lobby-list{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;margin-top:14px}
+.lobby-row{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(30,58,43,.5);font-size:14px}
+.lobby-row:last-child{border-bottom:none}
+.lobby-row .lr-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);flex-shrink:0}
+.champ-banner{text-align:center;padding:24px 0 6px}
+.champ-owner{font-family:var(--disp);font-weight:800;font-size:40px;color:var(--gold);text-shadow:0 0 40px rgba(232,197,106,.3)}
+.champ-team{color:var(--dim);font-size:14px;margin-top:6px}
+.bracket{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-top:14px;overflow:hidden}
+.bracket h4{font-family:var(--disp);font-weight:700;font-size:15px;padding:11px 14px;border-bottom:1px solid var(--line);color:var(--dim);letter-spacing:.05em}
+.bk-row{display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:12.5px;border-bottom:1px solid rgba(30,58,43,.4)}
+.bk-row:last-child{border-bottom:none}
+.bk-label{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);min-width:76px}
+.bk-match{flex:1}
+.bk-match b{color:var(--ink)}
+.bk-score{font-family:var(--disp);font-weight:800;color:var(--dim)}
+
+/* ---------- league table ---------- */
+.ltable{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-top:16px;overflow:hidden}
+.ltable h4{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.06em;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--dim)}
+.lt-row{display:flex;align-items:center;gap:8px;padding:7px 14px;font-size:12.5px;border-bottom:1px solid rgba(30,58,43,.4)}
+.lt-row:last-child{border-bottom:none}
+.lt-row.me{background:rgba(255,181,58,.1);font-weight:700}
+.lt-row.cut{border-bottom:2px dashed var(--amber)}
+.lt-pos{font-family:var(--disp);font-weight:800;min-width:18px;color:var(--dim)}
+.lt-team{flex:1}
+.lt-num{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.lt-row.me .lt-num{color:var(--ink)}
+.lt-pts{font-family:var(--disp);font-weight:800;min-width:26px;text-align:right}
+
+/* ---------- timeout ---------- */
+.timeout{border:1px solid var(--amber);border-radius:16px;background:linear-gradient(160deg,var(--panel),var(--panel2));padding:16px;margin-top:16px;animation:dealIn .3s ease}
+.to-cap{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.to-sit{font-family:var(--disp);font-weight:700;font-size:20px;margin-top:6px;line-height:1.2}
+.to-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.to-opt{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:var(--bg)}
+.to-opt b{display:block;font-size:13.5px}
+.to-opt span{font-size:11px;color:var(--dim);line-height:1.4;display:block;margin-top:3px}
+
+/* ---------- scouting ---------- */
+.p-eye{font-size:10.5px;font-weight:700;border:1px solid var(--line);border-radius:8px;padding:5px 7px;color:var(--dim);flex-shrink:0;background:var(--bg)}
+.p-form{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:7px;padding:4px 6px;flex-shrink:0}
+.pf-fire{background:rgba(232,197,106,.2);color:var(--gold)}
+.pf-good{background:rgba(255,181,58,.15);color:var(--amber)}
+.pf-ok{background:rgba(143,166,151,.14);color:var(--dim)}
+.pf-bad{background:rgba(196,69,47,.15);color:var(--red)}
+
+/* ---------- leaderboard ---------- */
+.lb-submit{display:flex;gap:8px;margin-top:14px}
+.lb-name{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 14px;color:var(--ink);font-family:inherit;font-size:14px;min-width:0}
+.lb-name:focus{outline:none;border-color:var(--amber)}
+.lb-submit .btn{width:auto;padding:13px 18px}
+.lb-filters{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.lb-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(30,58,43,.5);font-size:13px}
+.lb-row:last-child{border-bottom:none}
+.lb-rank{font-family:var(--disp);font-weight:800;min-width:24px;color:var(--dim)}
+.lb-nm{font-weight:700;flex:1}
+.lb-rec{font-family:var(--disp);font-weight:800;font-size:15px}
+.lb-meta{font-size:11px;color:var(--dim);margin-top:1px}
+.lb-note{text-align:center;color:var(--dim);font-size:12px;margin-top:10px;min-height:15px}
+
+/* ---------- scout challenge ---------- */
+.chal-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.chal-eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);text-align:center}
+.chal-title{font-family:var(--disp);font-weight:800;font-size:30px;text-align:center;margin-top:6px;line-height:1.1}
+.chal-sub{color:var(--dim);font-size:13px;text-align:center;margin-top:8px}
+.chal-opts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.chal-opt{
+  text-align:left;border:1px solid var(--line);border-radius:14px;padding:15px 16px;
+  background:linear-gradient(160deg,var(--panel),var(--panel2));
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+}
+.chal-opt:active{transform:scale(.985)}
+.chal-opt.right{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.chal-opt.wrong{border-color:var(--red);box-shadow:0 0 0 1px var(--red) inset}
+.chal-nm{font-family:var(--disp);font-weight:700;font-size:19px}
+.chal-src{color:var(--dim);font-size:12px}
+.chal-result{text-align:center;margin-top:18px;font-weight:700;font-size:15px;min-height:22px}
+.chal-result.good{color:var(--amber)}
+.chal-result.bad{color:var(--red)}
+
+/* ---------- transfer window ---------- */
+.tw-hint{color:var(--dim);font-size:13px;line-height:1.55;margin-top:8px}
+
+/* ---------- dual squad picker ---------- */
+.squad-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.duo-tab{
+  text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+  background:var(--panel2);transition:border-color .12s;
+}
+.duo-tab.on{border-color:var(--amber);background:linear-gradient(160deg,var(--panel),var(--panel2));box-shadow:0 0 0 1px var(--amber) inset}
+.duo-f{font-family:var(--disp);font-weight:700;font-size:16px;line-height:1.15}
+.duo-y{font-family:var(--disp);font-weight:800;font-size:16px;color:var(--amber)}
+.duo-n{font-size:10.5px;color:var(--dim);margin-top:3px;letter-spacing:.04em}
+
+/* ---------- tactics ---------- */
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.opt-card{
+  text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel2);
+}
+.opt-card.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset}
+.opt-nm{font-weight:700;font-size:13px}
+.opt-sub{font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.45}
+.opt-grid.three{grid-template-columns:1fr 1fr 1fr}
+.tac-section{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-top:14px;overflow:hidden}
+.tac-section h3{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.05em;padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.tac-section h3 span{font-family:var(--body);font-size:11px;font-weight:600;color:var(--dim);letter-spacing:.04em;text-transform:none}
+.ord-row{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid rgba(30,58,43,.5);font-size:13.5px;width:100%;text-align:left}
+.ord-row:last-child{border-bottom:none}
+.ord-row.sel{background:rgba(255,181,58,.1)}
+.ord-num{font-family:var(--disp);font-weight:800;font-size:15px;color:var(--dim);min-width:22px}
+.ord-nm{font-weight:600}
+.ord-tags{margin-left:auto;color:var(--dim);font-size:11px;text-align:right}
+.bowl-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(30,58,43,.5)}
+.bowl-row:last-child{border-bottom:none}
+.bowl-nm{font-weight:600;font-size:13.5px}
+.bowl-sub{font-size:11px;color:var(--dim);margin-top:1px}
+.phase-btns{margin-left:auto;display:flex;gap:6px}
+.ph{font-size:10.5px;font-weight:700;letter-spacing:.06em;border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:6px 9px}
+.ph.on{background:var(--amber);border-color:var(--amber);color:#1B1405}
+.cap-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(30,58,43,.5);width:100%;text-align:left;font-size:13.5px}
+.cap-row:last-child{border-bottom:none}
+.cap-row .c-badge{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--dim)}
+.cap-row.sel{background:rgba(255,181,58,.1)}
+.cap-row.sel .c-badge{color:var(--amber)}
+.tac-hint{font-size:12px;color:var(--dim);line-height:1.5;padding:10px 16px;border-top:1px solid rgba(30,58,43,.5)}
+.tac-error{color:var(--red);font-size:12.5px;font-weight:600;text-align:center;margin-top:10px;min-height:16px}
+
+/* ---------- sim ---------- */
+#sim{justify-content:flex-start}
+.sim-head{text-align:center;padding:16px 0 4px}
+.live-record{
+  font-family:var(--disp);font-weight:800;font-size:clamp(64px,20vw,88px);line-height:.95;
+  margin-top:2px;font-variant-numeric:tabular-nums;
+}
+.live-record .dash{color:var(--amber)}
+.match-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
+.m-tile{
+  aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:var(--panel);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--disp);font-weight:800;font-size:17px;color:transparent;
+}
+.m-tile.w{background:var(--amber);border-color:var(--amber);color:#1B1405;animation:flip .4s ease}
+.m-tile.l{background:rgba(196,69,47,.16);border-color:var(--red);color:var(--red);animation:flip .4s ease}
+@keyframes flip{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.feed{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.mcard{
+  border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:11px 14px;
+  animation:dealIn .3s ease;
+}
+.mcard.win{border-left:3px solid var(--amber)}
+.mcard.loss{border-left:3px solid var(--red)}
+.mc-top{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mc-res{margin-left:auto;font-family:var(--disp);font-weight:800;font-size:14px;letter-spacing:.04em}
+.mcard.win .mc-res{color:var(--amber)}
+.mcard.loss .mc-res{color:var(--red)}
+.mc-score{font-family:var(--disp);font-weight:700;font-size:19px;margin-top:5px}
+.mc-score span{color:var(--dim);font-weight:600}
+.mc-star{font-size:12px;color:var(--dim);margin-top:3px}
+.mc-star b{color:var(--ink);font-weight:600}
+.mc-comm{font-size:12px;color:var(--dim);margin-top:6px;line-height:1.5;border-top:1px solid rgba(30,58,43,.5);padding-top:6px;font-style:italic}
+.mc-comm b{color:var(--ink);font-weight:600;font-style:normal}
+.sim-skip{margin:16px auto 0;display:block}
+
+/* ---------- result ---------- */
+.verdict{text-align:center;padding:22px 0 4px}
+.verdict-emoji{font-size:42px}
+.verdict-title{font-family:var(--disp);font-weight:800;font-size:38px;line-height:1;margin-top:8px}
+.verdict-title.gold{color:var(--gold);text-shadow:0 0 40px rgba(232,197,106,.35)}
+.verdict-sub{color:var(--dim);font-size:14px;margin-top:8px;line-height:1.55;max-width:34ch;margin-left:auto;margin-right:auto}
+.final-line{
+  font-family:var(--disp);font-weight:800;font-size:58px;text-align:center;margin-top:8px;
+  font-variant-numeric:tabular-nums;
+}
+.final-line .dash{color:var(--amber)}
+.awards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.award{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:13px 14px}
+.award .a-cap{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.award .a-nm{font-weight:700;font-size:14px;margin-top:5px}
+.award .a-st{font-family:var(--disp);font-weight:800;font-size:22px;margin-top:1px}
+.award .a-sub{font-size:11px;color:var(--dim)}
+.grade-card{border:1px solid var(--line);border-radius:16px;background:var(--panel);margin-top:14px;overflow:hidden}
+.grade-card h3{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:.05em;padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.iq{font-family:var(--disp);font-weight:800;font-size:22px;color:var(--amber)}
+.g-row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(30,58,43,.5);font-size:13px}
+.g-row:last-child{border-bottom:none}
+.g-role{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--dim);min-width:32px}
+.g-nm{font-weight:600}
+.g-src{color:var(--dim);font-size:11px;margin-left:auto;text-align:right}
+.g-rt{font-family:var(--disp);font-weight:800;font-size:17px;min-width:28px;text-align:right}
+.g-verdict{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:3px 6px;min-width:52px;text-align:center}
+.v-goat{background:rgba(232,197,106,.15);color:var(--gold)}
+.v-elite{background:rgba(255,181,58,.14);color:var(--amber)}
+.v-solid{background:rgba(143,166,151,.12);color:var(--dim)}
+.v-trap{background:rgba(196,69,47,.14);color:var(--red)}
+.v-steal{background:rgba(232,197,106,.2);color:var(--gold)}
+.p-cost{font-family:var(--disp);font-weight:800;font-size:14px;color:var(--amber);min-width:30px;text-align:right;flex-shrink:0}
+.p-row.broke{opacity:.32;pointer-events:none}
+.g-cost{font-size:11px;color:var(--dim);min-width:24px;text-align:right}
+.result-actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<section class="screen on" id="home">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <button class="chip" onclick="openBoard()">🏆 Leaderboard</button>
+  </div>
+  <div class="hero">
+    <div class="big-record">14<span class="dash">–</span>0</div>
+    <p class="hero-sub">Draft blind — <b>no ratings shown</b>. Your cricket knowledge picks the XI, your tactics run the season. Find out at the end how good your eye really was.</p>
+  </div>
+  <div class="diff-row" id="diff-row"></div>
+  <div class="diff-note" id="diff-note"></div>
+  <div class="modes">
+    <button class="mode-card" onclick="startGame('ipl')">
+      <div class="mode-num">14–0</div>
+      <div>
+        <div class="mode-name">IPL — The Perfect Season</div>
+        <div class="mode-desc">Franchise-seasons across the years. 4-overseas cap. 14 games, then the playoffs.</div>
+      </div>
+    </button>
+    <button class="mode-card" onclick="startGame('wc')">
+      <div class="mode-num">11–0</div>
+      <div>
+        <div class="mode-name">World Cup — The Unbeaten Run</div>
+        <div class="mode-desc">Nations across World Cup history. Nine group games, a semi, a final.</div>
+      </div>
+    </button>
+    <button class="mode-card" onclick="show('pvp-pick')">
+      <div class="mode-num">VS</div>
+      <div>
+        <div class="mode-name">PvP — Pass &amp; Play</div>
+        <div class="mode-desc">Two drafters, one phone. A best-of-five series, or two teams each in one league.</div>
+      </div>
+    </button>
+    <button class="mode-card" onclick="openRooms()">
+      <div class="mode-num">⌂</div>
+      <div>
+        <div class="mode-name">Rooms — Online league</div>
+        <div class="mode-desc">Up to 14 drafters in an IPL, 10 in a World Cup. Everyone drafts, one league decides it.</div>
+      </div>
+    </button>
+  </div>
+  <div class="rules">
+    <div><span class="r-ic">01</span><span><b>Draft blind.</b> The season matters — the 2016 version and the 2022 version of the same player are different picks.</span></div>
+    <div><span class="r-ic">02</span><span><b>Two squads per pick.</b> Choose which squad to shop from first, then the player. Both decisions are knowledge.</span></div>
+    <div><span class="r-ic">03</span><span><b>Set your strategy.</b> Batting order, bowling phases, captain, home conditions and batting intent. Build the XI, then build around it.</span></div>
+  </div>
+  <p class="footnote">A fan project. Squads and ratings are editorial interpretations of past seasons. Not affiliated with any league, board or club.</p>
+</section>
+
+<!-- DRAFT -->
+<section class="screen" id="draft">
+  <div class="topbar">
+    <div class="wordmark" id="draft-logo">14<em>–</em>0</div>
+    <div style="display:flex;gap:8px">
+      <button class="chip" id="fm-toggle" onclick="toggleFieldMap()">Team map</button>
+      <button class="chip" onclick="quitToHome()">Quit</button>
+    </div>
+  </div>
+  <div class="xi-strip" id="xi-strip"></div>
+  <div class="fm-wrap-draft" id="fm-wrap-draft"><div class="fieldmap compact" id="fieldmap-draft"></div></div>
+  <div class="draft-head">
+    <div class="eyebrow" id="slot-eyebrow">Pick 1 of 11</div>
+    <div class="h-title" id="slot-title">Opener</div>
+    <div class="draft-meta">
+      <div class="pill" id="pill-rerolls">Re-spins <b>3</b></div>
+      <div class="pill warn" id="pill-overseas">Overseas <b>0/4</b></div>
+      <div class="pill warn" id="pill-purse">Purse <b>100</b></div>
+    </div>
+  </div>
+  <div class="squad-duo" id="squad-duo"></div>
+  <div class="squad-card" id="squad-card"></div>
+  <div class="draft-actions">
+    <button class="btn ghost" id="btn-reroll" onclick="reroll()">Re-spin both squads</button>
+  </div>
+</section>
+
+<!-- TACTICS -->
+<section class="screen" id="tactics">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <div class="chip">Team sheet</div>
+  </div>
+  <div class="draft-head">
+    <div class="eyebrow">Before the season</div>
+    <div class="h-title">Set your tactics</div>
+  </div>
+  <div class="tac-section">
+    <h3>Batting order <span>Tap two names to swap</span></h3>
+    <div id="order-list"></div>
+  </div>
+  <div class="tac-section">
+    <h3>Bowling phases <span>Tap to assign</span></h3>
+    <div id="bowl-list"></div>
+    <div class="tac-hint">Cover all three phases: powerplay (overs 1–6), middle (7–15), death (16–20). Bowlers used out of their specialism lose bite.</div>
+  </div>
+  <div class="tac-section">
+    <h3 id="venue-title">Home conditions <span>Pick your pitch</span></h3>
+    <div class="opt-grid" id="venue-grid"></div>
+    <div class="tac-hint" id="venue-hint">Half your matches are played here. Prepare a surface your attack owns — and your batting can survive.</div>
+  </div>
+  <div class="tac-section">
+    <h3>Batting intent <span>Risk appetite</span></h3>
+    <div class="opt-grid three" id="intent-grid"></div>
+    <div class="tac-hint">Aggressive lifts the ceiling and the collapse risk. Cautious protects a strong side's floor. Chasing perfection, variance is the enemy.</div>
+  </div>
+  <div class="tac-section">
+    <h3>Captain <span>Tap to choose</span></h3>
+    <div id="cap-list"></div>
+  </div>
+  <div class="tac-section">
+    <h3>Vice-captain <span>The deputy</span></h3>
+    <div id="vc-list"></div>
+  </div>
+  <div class="tac-section">
+    <h3>Your XI <span>The team sheet</span></h3>
+    <div style="padding:0 10px 12px"><div class="fieldmap" id="fieldmap-tac"></div>
+    <div class="fm-cap-note">C — captain · VC — vice-captain</div></div>
+  </div>
+  <div class="tac-error" id="tac-error"></div>
+  <div class="result-actions" style="margin-top:12px">
+    <button class="btn" onclick="confirmTactics()">Start the season</button>
+  </div>
+</section>
+
+<!-- SIM -->
+<section class="screen" id="sim">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <div class="chip" id="sim-mode-chip">IPL</div>
+  </div>
+  <div class="sim-head">
+    <div class="eyebrow" style="color:var(--dim)" id="sim-eyebrow">League stage</div>
+    <div class="live-record" id="live-record">0<span class="dash">–</span>0</div>
+  </div>
+  <div class="match-grid" id="match-grid"></div>
+  <div class="timeout" id="timeout" style="display:none"></div>
+  <div class="result-actions" style="margin-top:14px;margin-bottom:4px">
+    <button class="btn" id="btn-next" onclick="nextStep()">Play first match ▸</button>
+    <button class="btn ghost" id="btn-skip" onclick="skipToEnd()">Skip to result</button>
+  </div>
+  <div class="feed" id="feed"></div>
+  <div class="ltable" id="ltable" style="display:none"></div>
+  <div class="fieldmap compact" id="fieldmap-sim" style="display:none"></div>
+</section>
+
+<!-- RESULT -->
+<section class="screen" id="result">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <div class="chip" id="res-mode-chip">IPL</div>
+  </div>
+  <div class="verdict">
+    <div class="verdict-emoji" id="verdict-emoji">🏆</div>
+    <div class="verdict-title" id="verdict-title">Champions</div>
+    <div class="final-line" id="final-line">12<span class="dash">–</span>2</div>
+    <p class="verdict-sub" id="verdict-sub"></p>
+  </div>
+  <div class="fieldmap" id="fieldmap-res"></div>
+  <div class="verdict-sub" id="table-pos-line" style="text-align:center;color:var(--dim);font-size:13px;margin-top:4px"></div>
+  <div class="awards" id="awards"></div>
+  <div class="lb-submit" id="lb-submit" style="display:none">
+    <input class="lb-name" id="lb-name" maxlength="24" placeholder="Your name for the leaderboard">
+    <button class="btn" id="lb-btn" onclick="submitResult()">Post it</button>
+  </div>
+  <div class="lb-note" id="lb-msg"></div>
+  <div class="grade-card" id="grade-card"></div>
+  <div class="log-wrap">
+    <button class="btn ghost" id="btn-log" onclick="toggleLog()">Show full season log</button>
+    <div class="log-cards" id="log-cards"></div>
+  </div>
+  <div class="result-actions">
+    <button class="btn" id="btn-share" onclick="shareResult()">Copy result</button>
+    <button class="btn ghost" onclick="quitToHome()">Draft again</button>
+  </div>
+</section>
+
+<!-- PVP PICKER -->
+<section class="screen" id="pvp-pick">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <button class="chip" onclick="quitToHome()">Back</button>
+  </div>
+  <div class="draft-head">
+    <div class="eyebrow">Pass &amp; play</div>
+    <div class="h-title">Pick your battle</div>
+  </div>
+  <div class="modes">
+    <button class="mode-card" onclick="startVs()">
+      <div class="mode-num">BO5</div>
+      <div><div class="mode-name">The Series</div>
+      <div class="mode-desc">One team each. Best of five, alternating home venues.</div></div>
+    </button>
+    <button class="mode-card" onclick="startLeague2v2()">
+      <div class="mode-num">2+2</div>
+      <div><div class="mode-name">The League</div>
+      <div class="mode-desc">Two teams each, thrown into a full IPL season beside four AI sides. The table decides.</div></div>
+    </button>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section class="screen" id="rooms">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <button class="chip" onclick="quitToHome()">Back</button>
+  </div>
+  <div class="draft-head">
+    <div class="eyebrow">Online league</div>
+    <div class="h-title">Rooms</div>
+    <p class="tw-hint">Everyone drafts blind on their own phone. When the room is ready, the host runs the season and the engine settles it.</p>
+  </div>
+  <div class="tac-section">
+    <h3>Create a room</h3>
+    <div class="opt-grid" id="room-kind-grid" style="padding-bottom:0"></div>
+    <div class="opt-grid" id="room-mode-grid" style="padding-bottom:0;padding-top:0"></div>
+    <div style="padding:12px 14px">
+      <input class="lb-name" id="room-host-name" maxlength="24" placeholder="Your name" style="width:100%">
+      <button class="btn" style="margin-top:10px" onclick="createRoom()">Create room &amp; draft</button>
+    </div>
+  </div>
+  <div class="tac-section">
+    <h3>Join a room</h3>
+    <div style="padding:12px 14px;display:flex;flex-direction:column;gap:10px">
+      <input class="lb-name" id="room-join-code" maxlength="6" placeholder="Room code" style="text-transform:uppercase">
+      <input class="lb-name" id="room-join-name" maxlength="24" placeholder="Your name">
+      <button class="btn" onclick="joinRoom()">Join &amp; draft</button>
+    </div>
+  </div>
+  <div class="lb-note" id="room-msg"></div>
+</section>
+
+<!-- LOBBY -->
+<section class="screen" id="lobby">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <button class="chip" onclick="leaveLobby()">Leave</button>
+  </div>
+  <div class="draft-head" style="text-align:center">
+    <div class="eyebrow" id="lobby-mode">IPL room</div>
+    <div class="room-code-big" id="lobby-code">——————</div>
+    <p class="tw-hint" style="text-align:center" id="lobby-hint">Share this code. Your team is locked in — waiting on the rest.</p>
+  </div>
+  <div class="lobby-list" id="lobby-list"></div>
+  <div class="result-actions" style="margin-top:16px">
+    <button class="btn" id="lobby-start" onclick="hostStart()" style="display:none">Run the season</button>
+    <button class="btn ghost" onclick="refreshLobby()">Refresh</button>
+  </div>
+  <div class="lb-note" id="lobby-msg"></div>
+</section>
+
+<!-- LEAGUE RESULT -->
+<section class="screen" id="league-result">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <button class="chip" onclick="quitToHome()">Home</button>
+  </div>
+  <div class="champ-banner">
+    <div class="verdict-emoji">🏆</div>
+    <div class="champ-owner" id="champ-owner">—</div>
+    <div class="champ-team" id="champ-team"></div>
+  </div>
+  <div class="ltable" id="league-table" style="display:block;margin-top:18px"></div>
+  <div class="bracket" id="league-bracket"></div>
+  <div class="grade-card" id="league-grades"></div>
+  <div class="result-actions">
+    <button class="btn ghost" onclick="quitToHome()">Back to home</button>
+  </div>
+</section>
+
+<!-- LEADERBOARD -->
+<section class="screen" id="board">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <button class="chip" onclick="quitToHome()">Home</button>
+  </div>
+  <div class="draft-head">
+    <div class="eyebrow">Global</div>
+    <div class="h-title">Leaderboard</div>
+  </div>
+  <div class="lb-filters" id="lb-filters"></div>
+  <div class="grade-card" id="lb-list"><div class="lb-note" style="padding:20px">Loading…</div></div>
+  <div class="lb-note" id="lb-today"></div>
+</section>
+
+<!-- SCOUT CHALLENGE -->
+<section class="screen" id="challenge">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <div class="chip">Scout challenge</div>
+  </div>
+  <div class="chal-body">
+    <div class="chal-eyebrow">Knowledge check</div>
+    <div class="chal-title">Who had the better season?</div>
+    <div class="chal-sub">The right call earns <b style="color:var(--amber)">₵6</b> for your purse. No second guesses.</div>
+    <div class="chal-opts" id="chal-opts"></div>
+    <div class="chal-result" id="chal-result"></div>
+  </div>
+  <button class="btn" id="chal-continue" onclick="challengeContinue()" style="visibility:hidden">Back to the draft ▸</button>
+</section>
+
+<!-- TRANSFER WINDOW -->
+<section class="screen" id="window">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <div class="chip" id="tw-purse">Purse 0</div>
+  </div>
+  <div class="draft-head">
+    <div class="eyebrow">Mid-season</div>
+    <div class="h-title" id="tw-title">The transfer window</div>
+    <p class="tw-hint" id="tw-hint">The board has released fresh funds. Release one player and sign a replacement — or keep faith with the XI that got you here.</p>
+  </div>
+  <div class="tac-section" id="tw-out-section">
+    <h3>Release a player <span>Tap to choose</span></h3>
+    <div id="tw-out-list"></div>
+  </div>
+  <div class="squad-duo" id="tw-duo" style="margin-top:14px"></div>
+  <div class="squad-card" id="tw-squad" style="display:none"></div>
+  <div class="result-actions" style="margin-top:14px">
+    <button class="btn ghost" onclick="skipWindow()">Keep faith with the XI</button>
+  </div>
+</section>
+
+<!-- HANDOFF (vs mode) -->
+<section class="screen" id="handoff">
+  <div class="topbar">
+    <div class="wordmark">14<em>–</em>0</div>
+    <div class="chip">Vs. mode</div>
+  </div>
+  <div class="handoff-body">
+    <div class="handoff-emoji">🤝</div>
+    <div class="handoff-title" id="handoff-title">Player 1 locked in</div>
+    <p class="handoff-sub" id="handoff-sub">Hand the phone over. Player 2 drafts blind from the same universe — no peeking at each other's XI.</p>
+  </div>
+  <button class="btn" onclick="handoffContinue()" id="handoff-btn">Start the next draft</button>
+</section>
+
+</div>
+<script>
+// Player: [name, roles, rating(hidden), overseas, batTags, bowlSpec, hand, fameCost]
+// fameCost = what the market pays for the NAME (career fame), never this season's quality.
+const IPL_SQUADS = [
+ {f:"Chennai Super Kings", y:2010, p:[
+  ["M Hussey","OP/MID",89,1,"anc","","L",12],["M Vijay","OP",85,0,"pp","","R",9],["S Raina","MID",90,0,"anc,fin","S:mid","L",12],
+  ["MS Dhoni","WK/MID",92,0,"fin","","R",16],["S Badrinath","MID",80,0,"anc","","R",6],["A Morkel","AR",83,1,"fin","P:mid,death","L",8],
+  ["R Ashwin","BOWL/AR",86,0,"","S:pp,mid","R",12],["S Jakati","BOWL",76,0,"","S:mid","L",4],
+  ["D Bollinger","BOWL",84,1,"","P:pp,death","L",7],["L Balaji","BOWL",78,0,"","P:pp,death","R",6],["M Muralitharan","BOWL",88,1,"","S:mid","R",13],
+  ["S Anirudha","MID",66,0,"fin","","R",4],["P Amarnath","BOWL",63,0,"","P:mid","R",4],["S Tyagi","BOWL",70,0,"","P:pp","R",4]]},
+ {f:"Chennai Super Kings", y:2018, p:[
+  ["S Watson","OP/AR",91,1,"pp","P:mid","R",12],["F du Plessis","OP/MID",85,1,"anc","","R",11],["A Rayudu","OP/MID",88,0,"pp,anc","","R",8],
+  ["S Raina","MID",84,0,"anc","S:mid","L",12],["MS Dhoni","WK",90,0,"fin","","R",16],["D Bravo","AR",89,1,"fin","P:death","R",11],
+  ["R Jadeja","AR",86,0,"fin","S:mid","L",13],["Harbhajan Singh","BOWL",78,0,"","S:pp,mid","R",11],
+  ["D Chahar","BOWL",82,0,"","P:pp","R",7],["S Thakur","BOWL",77,0,"","P:mid,death","R",7],["L Ngidi","BOWL",83,1,"","P:pp,death","R",7],
+  ["K Jadhav","MID",76,0,"fin","","R",7],["M Wood","BOWL",72,1,"","P:pp,death","R",8],["K Asif","BOWL",64,0,"","P:pp","R",4]]},
+ {f:"Chennai Super Kings", y:2023, p:[
+  ["R Gaikwad","OP",89,0,"pp,anc","","R",10],["D Conway","OP/WK",90,1,"anc","","L",9],["A Rahane","MID",81,0,"pp","","R",9],
+  ["S Dube","MID/AR",85,0,"fin","P:mid","L",7],["MS Dhoni","WK",84,0,"fin","","R",16],["M Ali","AR",83,1,"pp","S:mid","L",10],
+  ["R Jadeja","AR",88,0,"fin","S:mid","L",13],["D Chahar","BOWL",79,0,"","P:pp","R",7],
+  ["M Pathirana","BOWL",88,1,"","P:death","R",7],["T Deshpande","BOWL",78,0,"","P:pp,mid","R",5],["M Theekshana","BOWL",80,1,"","S:pp,mid","R",6],
+  ["A Rayudu","MID",72,0,"fin","","R",8],["B Stokes","AR",68,1,"anc","P:mid","L",14],["S Kishore","BOWL",66,0,"","S:mid","L",4]]},
+ {f:"Mumbai Indians", y:2013, p:[
+  ["S Tendulkar","OP",82,0,"anc","","R",16],["D Smith","OP",83,1,"pp","","R",7],["R Sharma","OP/MID",88,0,"anc,fin","","R",15],
+  ["D Karthik","WK/MID",84,0,"fin","","R",10],["A Rayudu","MID",80,0,"anc","","R",8],["K Pollard","AR/MID",89,1,"fin","P:mid,death","R",12],
+  ["Harbhajan Singh","BOWL/AR",82,0,"","S:pp,mid","R",11],["L Malinga","BOWL",92,1,"","P:pp,death","R",13],
+  ["M Johnson","BOWL",87,1,"","P:pp,death","L",12],["P Ojha","BOWL",81,0,"","S:mid","L",6],["R Dhawan","BOWL",72,0,"","P:mid","R",4],
+  ["R Ponting","OP",64,1,"anc","","R",14],["G Maxwell","MID",62,1,"pp","S:mid","R",13],["J Franklin","AR",70,1,"anc","P:mid","L",5]]},
+ {f:"Mumbai Indians", y:2017, p:[
+  ["R Sharma","OP/MID",87,0,"anc,fin","","R",15],["L Simmons","OP",84,1,"pp","","R",6],["P Patel","WK/OP",83,0,"pp","","L",6],
+  ["N Rana","MID",84,0,"pp","","L",6],["K Pollard","AR/MID",86,1,"fin","P:mid","R",12],["H Pandya","AR",85,0,"fin","P:mid,death","R",13],
+  ["K Pandya","AR",84,0,"pp","S:pp,mid","L",8],["J Bumrah","BOWL",91,0,"","P:pp,death","R",14],
+  ["L Malinga","BOWL",83,1,"","P:death","R",13],["M McClenaghan","BOWL",84,1,"","P:pp,death","L",6],["Karn Sharma","BOWL",79,0,"","L:mid","L",5],
+  ["A Rayudu","MID",70,0,"anc","","R",8],["JP Duminy","MID",72,1,"fin","S:mid","L",9],["T Boult","BOWL",74,1,"","P:pp","L",12]]},
+ {f:"Mumbai Indians", y:2020, p:[
+  ["R Sharma","OP",88,0,"pp,anc","","R",15],["Q de Kock","WK/OP",90,1,"pp","","L",12],["S Yadav","MID",89,0,"pp,anc","","R",11],
+  ["I Kishan","MID/WK",88,0,"pp,fin","","L",9],["K Pollard","AR/MID",90,1,"fin","P:mid","R",12],["H Pandya","AR",89,0,"fin","P:mid","R",13],
+  ["K Pandya","AR",81,0,"anc","S:mid","L",8],["J Bumrah","BOWL",95,0,"","P:pp,death","R",14],
+  ["T Boult","BOWL",92,1,"","P:pp,death","L",12],["R Chahar","BOWL",83,0,"","L:mid","R",6],["N Coulter-Nile","BOWL",79,1,"","P:mid,death","R",6],
+  ["C Lynn","OP",70,1,"pp","","R",9],["S Tiwary","MID",71,0,"anc","","R",5],["J Pattinson","BOWL",76,1,"","P:pp","R",7]]},
+ {f:"Royal Challengers Bangalore", y:2016, p:[
+  ["V Kohli","OP/MID",99,0,"pp,anc","","R",16],["C Gayle","OP",91,1,"pp","S:mid","L",15],["AB de Villiers","MID",96,1,"fin","","R",16],
+  ["KL Rahul","WK/OP",86,0,"anc","","R",13],["S Watson","AR",85,1,"pp","P:mid,death","R",12],["S Baby","MID",70,0,"anc","","R",4],
+  ["Iqbal Abdulla","AR",71,0,"","S:mid","L",4],["Y Chahal","BOWL",85,0,"","L:mid,death","R",10],
+  ["S Aravind","BOWL",74,0,"","P:pp","L",4],["C Jordan","BOWL",78,1,"","P:death","R",8],["V Aaron","BOWL",73,0,"","P:pp,mid","R",6],
+  ["Sarfaraz Khan","MID",72,0,"fin","","R",6],["D Wiese","AR",70,1,"fin","P:mid","R",5],["A Mithun","BOWL",65,0,"","P:mid","R",4]]},
+ {f:"Royal Challengers Bangalore", y:2011, p:[
+  ["C Gayle","OP",97,1,"pp","S:mid","L",15],["T Dilshan","OP",82,1,"pp","S:mid","R",9],["V Kohli","MID",86,0,"anc","","R",16],
+  ["AB de Villiers","MID/WK",87,1,"fin","","R",16],["S Tiwary","MID",78,0,"anc","","R",5],["M Kaif","MID",65,0,"anc","","R",6],
+  ["D Vettori","AR",80,1,"","S:pp,mid","L",10],["Zaheer Khan","BOWL",83,0,"","P:pp,death","R",12],
+  ["S Sreesanth","BOWL",76,0,"","P:pp","R",8],["A Mithun","BOWL",68,0,"","P:mid","R",4],["C Langeveldt","BOWL",77,1,"","P:pp,death","R",5],
+  ["L Pomersbach","MID",63,1,"fin","","L",4],["A Karthik","WK",60,0,"anc","","R",4],["KP Appanna","AR",62,0,"","S:mid","L",4]]},
+ {f:"Kolkata Knight Riders", y:2012, p:[
+  ["G Gambhir","OP",90,0,"pp,anc","","L",12],["B McCullum","OP/WK",85,1,"pp","","R",13],["J Kallis","AR/OP",86,1,"anc","P:pp,mid","R",14],
+  ["M Bisla","WK",78,0,"pp","","R",4],["M Tiwary","MID",80,0,"anc","","R",6],["Y Pathan","AR/MID",82,0,"fin","S:mid","R",10],
+  ["S Shakib","AR",85,1,"anc","S:pp,mid","L",12],["S Narine","BOWL",94,1,"","S:pp,mid,death","L",13],
+  ["L Balaji","BOWL",80,0,"","P:pp,death","R",6],["R Bhatia","BOWL",77,0,"","P:mid","R",5],["B Lee","BOWL",81,1,"","P:pp,death","R",12],
+  ["D ten Doeschate","AR",72,1,"fin","P:mid","R",5],["S Ladda","BOWL",62,0,"","S:mid","L",4],["P Sangwan","BOWL",64,0,"","P:pp","L",4]]},
+ {f:"Kolkata Knight Riders", y:2014, p:[
+  ["R Uthappa","WK/OP",92,0,"pp,anc","","R",9],["G Gambhir","OP",86,0,"anc","","L",12],["M Pandey","MID",85,0,"anc","","R",7],
+  ["S Yadav","MID",78,0,"fin","","R",11],["Y Pathan","AR/MID",84,0,"fin","S:mid","R",10],["S Shakib","AR",83,1,"anc","S:pp,mid","L",12],
+  ["A Russell","AR",80,1,"fin","P:mid,death","R",13],["S Narine","BOWL",93,1,"","S:pp,mid,death","L",13],
+  ["P Chawla","BOWL",83,0,"","L:mid","L",7],["U Yadav","BOWL",82,0,"","P:pp,death","R",8],["M Morkel","BOWL",84,1,"","P:pp,mid","R",10],
+  ["C Lynn","OP",68,1,"pp","","R",9],["V Chopra","MID",62,0,"anc","","R",4],["V Kaushik","BOWL",60,0,"","S:mid","L",4]]},
+ {f:"Kolkata Knight Riders", y:2021, p:[
+  ["V Iyer","OP",84,0,"pp,anc","","L",5],["S Gill","OP",80,0,"anc","","R",12],["N Rana","MID",83,0,"pp","","L",7],
+  ["R Tripathi","MID/OP",84,0,"pp","","R",6],["E Morgan","MID",70,1,"fin","","L",11],["D Karthik","WK",77,0,"fin","","R",10],
+  ["A Russell","AR",82,1,"fin","P:mid,death","R",13],["S Narine","BOWL/AR",89,1,"fin","S:pp,mid,death","L",13],
+  ["V Chakaravarthy","BOWL",88,0,"","L:mid","R",6],["L Ferguson","BOWL",84,1,"","P:mid,death","R",8],["S Mavi","BOWL",76,0,"","P:pp","R",5],
+  ["P Krishna","BOWL",78,0,"","P:pp,mid","R",6],["T Southee","BOWL",74,1,"","P:pp,death","R",10],["B Cummins","AR",71,1,"fin","P:pp,mid","R",10]]},
+ {f:"Sunrisers Hyderabad", y:2016, p:[
+  ["D Warner","OP",95,1,"pp,anc","","L",14],["S Dhawan","OP",86,0,"anc","","L",12],["K Williamson","MID",84,1,"anc","","R",13],
+  ["Yuvraj Singh","MID",81,0,"fin","S:mid","L",14],["N Ojha","WK",74,0,"fin","","R",5],["M Henriques","AR",83,1,"anc","P:mid","R",7],
+  ["Deepak Hooda","MID/AR",76,0,"fin","S:mid","R",6],["B Kumar","BOWL",93,0,"","P:pp,death","R",12],
+  ["Mustafizur Rahman","BOWL",89,1,"","P:mid,death","L",8],["B Sran","BOWL",78,0,"","P:pp","L",4],["S Kaul","BOWL",76,0,"","P:mid,death","R",5],
+  ["V Shankar","AR",68,0,"anc","P:mid","R",6],["T Head","MID",66,1,"pp","S:mid","L",10],["A Nehra","BOWL",79,0,"","P:pp,death","L",9]]},
+ {f:"Sunrisers Hyderabad", y:2024, p:[
+  ["T Head","OP",95,1,"pp","S:mid","L",12],["A Sharma","OP",90,0,"pp","","L",6],["N Reddy","MID/AR",82,0,"fin","P:mid","R",6],
+  ["H Klaasen","WK/MID",93,1,"fin","","R",11],["A Markram","MID",80,1,"anc","S:mid","R",10],["S Samad","MID",74,0,"fin","","R",5],
+  ["Shahbaz Ahmed","AR",73,0,"anc","S:mid","L",5],["P Cummins","BOWL/AR",86,1,"","P:pp,death","R",13],
+  ["B Kumar","BOWL",82,0,"","P:pp,death","R",12],["T Natarajan","BOWL",85,0,"","P:death","L",7],["Mayank Markande","BOWL",74,0,"","L:mid","R",5],
+  ["J Unadkat","BOWL",70,0,"","P:pp","L",6],["W Sundar","AR",69,0,"anc","S:pp,mid","L",8],["U Malik","BOWL",76,0,"","P:mid,death","R",6]]},
+ {f:"Rajasthan Royals", y:2008, p:[
+  ["S Watson","AR/OP",93,1,"pp","P:pp,mid","R",12],["G Smith","OP",85,1,"anc","","L",11],["S Asnodkar","OP",78,0,"pp","","R",4],
+  ["M Kaif","MID",76,0,"anc","","R",6],["Y Pathan","AR/MID",89,0,"pp,fin","S:mid","R",10],["R Jadeja","AR",79,0,"fin","S:mid","L",13],
+  ["M Rawat","WK",70,0,"fin","","R",4],["D Mascarenhas","AR",77,1,"fin","P:mid,death","R",5],
+  ["S Warne","BOWL",89,1,"","L:mid,death","R",15],["S Tanvir","BOWL",90,1,"","P:pp,death","L",6],["M Patel","BOWL",82,0,"","P:pp,mid","R",6],
+  ["T Henderson","AR",66,1,"fin","P:mid","R",4],["D Salunkhe","BOWL",62,0,"","L:mid","R",4],["A Jhunjhunwala","MID",64,0,"anc","","R",4]]},
+ {f:"Rajasthan Royals", y:2022, p:[
+  ["J Buttler","WK/OP",97,1,"pp,anc","","R",14],["Y Jaiswal","OP",78,0,"pp","","L",7],["D Padikkal","OP/MID",76,0,"anc","","L",6],
+  ["S Samson","WK/MID",85,0,"pp,fin","","R",10],["S Hetmyer","MID",87,1,"fin","","L",8],["R Parag","MID",68,0,"fin","S:mid","R",5],
+  ["R Ashwin","AR",80,0,"fin","S:pp,mid","R",12],["T Boult","BOWL",87,1,"","P:pp,death","L",12],
+  ["P Krishna","BOWL",84,0,"","P:pp,mid","R",6],["Y Chahal","BOWL",92,0,"","L:mid,death","R",10],["O McCoy","BOWL",75,1,"","P:death","L",5],
+  ["N Saini","BOWL",68,0,"","P:pp","R",5],["K Sen","BOWL",70,0,"","P:mid","R",4],["R van der Dussen","MID",66,1,"anc","","R",8]]},
+ {f:"Delhi Capitals", y:2020, p:[
+  ["S Dhawan","OP",91,0,"pp,anc","","L",12],["P Shaw","OP",81,0,"pp","","R",8],["S Iyer","MID",87,0,"anc","","R",11],
+  ["R Pant","WK/MID",85,0,"pp,fin","","L",13],["S Hetmyer","MID",80,1,"fin","","L",8],["M Stoinis","AR",86,1,"pp,fin","P:mid,death","R",9],
+  ["A Patel","AR",83,0,"fin","S:pp,mid","L",8],["R Ashwin","BOWL",84,0,"","S:pp,mid","R",12],
+  ["K Rabada","BOWL",93,1,"","P:pp,death","R",12],["A Nortje","BOWL",90,1,"","P:mid,death","R",9],["I Sharma","BOWL",74,0,"","P:pp","R",9],
+  ["A Carey","WK",68,1,"fin","","L",7],["L Yadav","MID",63,0,"anc","","R",4],["T Deshpande","BOWL",66,0,"","P:mid","R",5]]},
+ {f:"Kings XI Punjab", y:2014, p:[
+  ["V Sehwag","OP",87,0,"pp","","R",15],["M Vohra","OP",80,0,"pp","","R",4],["G Maxwell","MID/AR",95,1,"pp,fin","S:mid","R",13],
+  ["D Miller","MID",88,1,"fin","","L",10],["G Bailey","MID",81,1,"anc","","R",7],["W Saha","WK",84,0,"pp,fin","","R",8],
+  ["A Patel","AR",84,0,"fin","S:pp,mid","L",8],["R Dhawan","AR",78,0,"","P:mid","R",4],
+  ["M Johnson","BOWL",85,1,"","P:pp,death","L",12],["Sandeep Sharma","BOWL",81,0,"","P:pp","R",5],["Karanveer Singh","BOWL",77,0,"","L:mid","R",4],
+  ["T Perera","AR",72,1,"fin","P:mid","R",6],["P Awana","BOWL",65,0,"","P:death","R",4],["Shivam Sharma","BOWL",62,0,"","S:mid","R",4]]},
+ {f:"Deccan Chargers", y:2009, p:[
+  ["A Gilchrist","WK/OP",93,1,"pp","","L",15],["H Gibbs","OP",84,1,"anc","","R",10],["R Sharma","MID",83,0,"anc,fin","S:mid","R",15],
+  ["A Symonds","AR/MID",85,1,"fin","S:mid","R",11],["Y Venugopal Rao","MID",76,0,"anc","","R",4],["D Smith","OP",77,1,"pp","","R",7],
+  ["T Suman","MID",74,0,"pp","","L",4],["RP Singh","BOWL",92,0,"","P:pp,death","L",7],
+  ["P Ojha","BOWL",88,0,"","S:mid","L",6],["Harmeet Singh","BOWL",73,0,"","P:mid","R",4],["F Edwards","BOWL",79,1,"","P:pp,death","R",6],
+  ["A Bilakhia","MID",62,0,"pp","","R",4],["S Sohal","OP",64,0,"pp","","R",4],["J Ryder","AR",68,1,"pp","P:mid","L",6]]},
+ {f:"Gujarat Titans", y:2022, p:[
+  ["S Gill","OP",87,0,"anc","","R",12],["W Saha","WK/OP",82,0,"pp","","R",8],["M Wade","WK/OP",79,1,"pp,fin","","L",8],
+  ["H Pandya","AR/MID",91,0,"anc,fin","P:pp,mid","R",13],["D Miller","MID",90,1,"fin","","L",10],["R Tewatia","AR",84,0,"fin","L:mid","L",6],
+  ["R Khan","BOWL/AR",93,1,"fin","L:mid,death","R",13],["M Shami","BOWL",90,0,"","P:pp","R",12],
+  ["L Ferguson","BOWL",84,1,"","P:mid,death","R",8],["Y Dayal","BOWL",77,0,"","P:pp,mid","L",4],["A Manohar","MID",74,0,"fin","","R",4],
+  ["V Shankar","MID/AR",70,0,"anc","P:mid","R",6],["P Sangwan","BOWL",62,0,"","P:pp","L",4],["S Kishore","BOWL",68,0,"","S:mid","L",4]]},
+ {f:"Lucknow Super Giants", y:2022, p:[
+  ["KL Rahul","OP/WK",92,0,"anc","","R",13],["Q de Kock","WK/OP",89,1,"pp","","L",12],["D Hooda","MID",84,0,"pp,anc","S:mid","R",6],
+  ["A Badoni","MID",77,0,"fin","","R",4],["M Stoinis","AR",83,1,"fin","P:mid,death","R",9],["K Pandya","AR",80,0,"anc","S:mid","L",8],
+  ["J Holder","AR",82,1,"fin","P:pp,death","R",9],["Avesh Khan","BOWL",86,0,"","P:mid,death","R",6],
+  ["Mohsin Khan","BOWL",84,0,"","P:pp,death","L",4],["R Bishnoi","BOWL",83,0,"","L:mid","R",6],["D Chameera","BOWL",78,1,"","P:pp,mid","R",6],
+  ["E Lewis","OP",72,1,"pp","","L",7],["K Gowtham","AR",64,0,"fin","S:mid","R",5],["A Mishra","BOWL",70,0,"","L:mid","R",8]]}
+];
+
+const WC_SQUADS = [
+ {f:"West Indies", y:1979, p:[
+  ["G Greenidge","OP",93,0,"pp,anc","","R",13],["D Haynes","OP",87,0,"anc","","R",11],["V Richards","MID",98,0,"pp,fin","S:mid","R",16],
+  ["C Lloyd","MID",91,0,"fin","","L",13],["A Kallicharran","MID",85,0,"anc","","L",9],["C King","AR/MID",82,0,"fin","P:mid","R",5],
+  ["D Murray","WK",79,0,"anc","","L",6],["A Roberts","BOWL",92,0,"","P:pp,death","R",12],
+  ["M Holding","BOWL",94,0,"","P:pp,mid","R",14],["J Garner","BOWL",95,0,"","P:pp,death","R",13],["C Croft","BOWL",89,0,"","P:pp,mid","R",9],
+  ["F Bacchus","OP",72,0,"pp","","R",4],["D Parry","BOWL",70,0,"","S:mid","R",4],["L Gomes","MID",68,0,"anc","","L",5]]},
+ {f:"India", y:1983, p:[
+  ["S Gavaskar","OP",82,0,"anc","","R",15],["K Srikkanth","OP",83,0,"pp","","R",9],["M Amarnath","AR/MID",88,0,"anc","P:mid","R",10],
+  ["Yashpal Sharma","MID",81,0,"anc","","R",6],["S Patil","MID",83,0,"pp,fin","","R",7],["Kapil Dev","AR",95,0,"fin","P:pp,mid","R",15],
+  ["R Binny","AR",86,0,"anc","P:pp,mid","R",6],["S Kirmani","WK",80,0,"anc","","R",8],
+  ["Madan Lal","BOWL",84,0,"","P:mid,death","R",6],["B Sandhu","BOWL",79,0,"","P:pp","R",5],["R Shastri","AR",76,0,"anc","S:mid","R",10],
+  ["K Azad","AR",72,0,"fin","S:mid","R",5],["D Vengsarkar","MID",74,0,"anc","","R",9],["S Khanna","WK",62,0,"pp","","R",4]]},
+ {f:"Pakistan", y:1992, p:[
+  ["Rameez Raja","OP",84,0,"anc","","R",8],["Aamir Sohail","OP",83,0,"pp","S:mid","L",7],["Imran Khan","AR/MID",92,0,"anc","P:pp,mid","R",16],
+  ["Javed Miandad","MID",90,0,"anc","","R",13],["Inzamam-ul-Haq","MID",89,0,"fin","","R",12],["Saleem Malik","MID",80,0,"fin","","R",7],
+  ["Wasim Akram","AR/BOWL",96,0,"fin","P:pp,death","L",15],["Moin Khan","WK",81,0,"fin","","R",7],
+  ["Mushtaq Ahmed","BOWL",88,0,"","L:mid","R",9],["Aaqib Javed","BOWL",83,0,"","P:pp,mid","R",6],["Ijaz Ahmed","MID",76,0,"pp","","R",6],
+  ["Zahid Fazal","MID",64,0,"anc","","R",4],["Iqbal Sikander","BOWL",62,0,"","L:mid","R",4],["Wasim Haider","AR",60,0,"","P:mid","R",4]]},
+ {f:"Sri Lanka", y:1996, p:[
+  ["S Jayasuriya","OP/AR",96,0,"pp","S:mid","L",14],["R Kaluwitharana","WK/OP",85,0,"pp","","R",7],["A Gurusinha","MID",84,0,"anc","","L",6],
+  ["A de Silva","MID",95,0,"anc,fin","S:mid","R",12],["A Ranatunga","MID",87,0,"fin","","L",10],["R Mahanama","MID",79,0,"anc","","R",6],
+  ["H Tillakaratne","MID",77,0,"anc","","L",6],["C Vaas","BOWL",86,0,"","P:pp,death","L",11],
+  ["M Muralitharan","BOWL",90,0,"","S:mid","R",15],["K Dharmasena","BOWL/AR",81,0,"","S:mid","R",5],["P Wickramasinghe","BOWL",78,0,"","P:pp","R",5],
+  ["U Chandana","AR",70,0,"fin","L:mid","R",4],["S Ranatunga","MID",64,0,"anc","","L",4],["R Kalpage","AR",68,0,"anc","S:mid","R",4]]},
+ {f:"South Africa", y:1999, p:[
+  ["G Kirsten","OP",86,0,"anc","","L",10],["H Gibbs","OP",88,0,"pp","","R",10],["J Kallis","AR/MID",93,0,"anc","P:pp,mid","R",15],
+  ["D Cullinan","MID",84,0,"anc","","R",7],["H Cronje","MID/AR",85,0,"anc","P:mid","R",9],["J Rhodes","MID",84,0,"fin","","R",10],
+  ["L Klusener","AR",97,0,"fin","P:mid,death","L",11],["M Boucher","WK",83,0,"fin","","R",10],
+  ["S Pollock","BOWL/AR",91,0,"","P:pp,death","R",13],["A Donald","BOWL",93,0,"","P:pp,mid","R",13],["S Elworthy","BOWL",77,0,"","P:mid","R",4],
+  ["N Boje","AR",72,0,"anc","S:mid","L",6],["D Crookes","AR",66,0,"fin","S:mid","R",4],["A Dawson","BOWL",64,0,"","P:pp","R",4]]},
+ {f:"South Africa", y:2015, p:[
+  ["H Amla","OP",90,0,"anc","","R",12],["Q de Kock","WK/OP",84,0,"pp","","L",11],["F du Plessis","MID",89,0,"anc","","R",11],
+  ["AB de Villiers","MID",98,0,"pp,fin","","R",16],["D Miller","MID",88,0,"fin","","L",10],["JP Duminy","MID/AR",82,0,"fin","S:mid","L",8],
+  ["R Rossouw","MID",78,0,"pp","","L",5],["V Philander","AR",74,0,"","P:pp","R",8],
+  ["D Steyn","BOWL",92,0,"","P:pp,death","R",14],["M Morkel","BOWL",90,0,"","P:pp,mid","R",10],["Imran Tahir","BOWL",91,0,"","L:mid","R",9],
+  ["K Abbott","BOWL",80,0,"","P:pp,death","R",5],["W Parnell","BOWL",72,0,"","P:mid","L",5],["F Behardien","MID",68,0,"fin","","R",4]]},
+ {f:"Australia", y:1999, p:[
+  ["A Gilchrist","WK/OP",90,0,"pp","","L",15],["M Waugh","OP",87,0,"anc","","R",12],["R Ponting","MID",88,0,"anc","","R",15],
+  ["S Waugh","MID",92,0,"anc,fin","","R",13],["M Bevan","MID",91,0,"fin","","L",11],["D Lehmann","MID",83,0,"fin","S:mid","L",9],
+  ["T Moody","AR",82,0,"fin","P:mid","R",7],["S Warne","BOWL",95,0,"","L:mid,death","R",16],
+  ["G McGrath","BOWL",93,0,"","P:pp,mid","R",15],["D Fleming","BOWL",84,0,"","P:pp,death","R",6],["P Reiffel","BOWL",80,0,"","P:mid","R",6],
+  ["B Julian","AR",68,0,"fin","P:mid","L",5],["A Dale","BOWL",70,0,"","P:pp","R",4],["S Lee","AR",66,0,"fin","P:mid","R",5]]},
+ {f:"Australia", y:2003, p:[
+  ["A Gilchrist","WK/OP",93,0,"pp","","L",15],["M Hayden","OP",89,0,"pp,anc","","L",13],["R Ponting","MID",96,0,"anc,fin","","R",15],
+  ["D Martyn","MID",88,0,"anc","","R",9],["A Symonds","AR/MID",91,0,"fin","S:mid","R",11],["M Bevan","MID",89,0,"fin","","L",11],
+  ["D Lehmann","MID",84,0,"anc","S:mid","L",9],["B Hogg","BOWL",85,0,"","L:mid","L",7],
+  ["B Lee","BOWL",92,0,"","P:pp,death","R",13],["G McGrath","BOWL",95,0,"","P:pp,mid","R",15],["A Bichel","BOWL/AR",87,0,"fin","P:mid,death","R",6],
+  ["J Gillespie","BOWL",84,0,"","P:pp","R",9],["I Harvey","AR",72,0,"fin","P:death","R",6],["N Hauritz","BOWL",62,0,"","S:mid","R",4]]},
+ {f:"Australia", y:2007, p:[
+  ["A Gilchrist","WK/OP",94,0,"pp","","L",15],["M Hayden","OP",96,0,"pp,anc","","L",13],["R Ponting","MID",93,0,"anc","","R",15],
+  ["M Clarke","MID",89,0,"anc","S:mid","R",12],["A Symonds","AR/MID",88,0,"fin","S:mid","R",11],["M Hussey","MID",87,0,"fin","","L",12],
+  ["S Watson","AR",84,0,"pp","P:pp,mid","R",12],["B Hogg","BOWL",89,0,"","L:mid","L",7],
+  ["N Bracken","BOWL",88,0,"","P:pp,death","L",6],["S Tait","BOWL",87,0,"","P:pp,death","R",7],["G McGrath","BOWL",94,0,"","P:pp,mid","R",15],
+  ["B Haddin","WK",70,0,"fin","","R",9],["M Johnson","BOWL",76,0,"","P:mid","L",12],["S Clark","BOWL",78,0,"","P:pp","R",5]]},
+ {f:"India", y:2011, p:[
+  ["V Sehwag","OP",89,0,"pp","","R",15],["S Tendulkar","OP",93,0,"pp,anc","","R",16],["G Gambhir","OP/MID",89,0,"anc","","L",12],
+  ["V Kohli","MID",84,0,"anc","","R",16],["Yuvraj Singh","AR/MID",96,0,"fin","S:mid","L",14],["MS Dhoni","WK/MID",90,0,"fin","","R",16],
+  ["S Raina","MID",82,0,"fin","S:mid","L",12],["Harbhajan Singh","BOWL",83,0,"","S:mid","R",11],
+  ["Z Khan","BOWL",93,0,"","P:pp,death","R",12],["A Nehra","BOWL",79,0,"","P:pp,death","L",9],["Munaf Patel","BOWL",80,0,"","P:mid","R",5],
+  ["Y Pathan","AR",72,0,"fin","S:mid","R",10],["S Sreesanth","BOWL",68,0,"","P:pp","R",8],["P Chawla","BOWL",70,0,"","L:mid","L",7]]},
+ {f:"India", y:2019, p:[
+  ["R Sharma","OP",97,0,"pp,anc","","R",15],["KL Rahul","OP/WK",85,0,"anc","","R",13],["V Kohli","MID",93,0,"anc","","R",16],
+  ["V Shankar","MID",68,0,"anc","P:mid","R",5],["R Pant","WK/MID",76,0,"pp,fin","","L",13],["MS Dhoni","WK/MID",82,0,"fin","","R",16],
+  ["H Pandya","AR",86,0,"fin","P:mid","R",13],["R Jadeja","AR",85,0,"fin","S:mid","L",13],
+  ["J Bumrah","BOWL",95,0,"","P:pp,death","R",14],["M Shami","BOWL",90,0,"","P:pp,mid","R",12],["B Kumar","BOWL",82,0,"","P:pp,death","R",12],
+  ["Y Chahal","BOWL",83,0,"","L:mid","R",10],["K Yadav","BOWL",78,0,"","L:mid","L",9],["D Karthik","WK",70,0,"fin","","R",10]]},
+ {f:"Australia", y:2015, p:[
+  ["D Warner","OP",90,0,"pp","","L",14],["A Finch","OP",86,0,"pp","","R",11],["S Smith","MID",92,0,"anc","","R",14],
+  ["M Clarke","MID",85,0,"anc","","R",12],["G Maxwell","MID/AR",91,0,"pp,fin","S:mid","R",13],["S Watson","AR",83,0,"pp","P:mid","R",12],
+  ["J Faulkner","AR",88,0,"fin","P:mid,death","L",7],["B Haddin","WK",84,0,"fin","","R",9],
+  ["M Johnson","BOWL",90,0,"","P:pp,mid","L",12],["M Starc","BOWL",97,0,"","P:pp,death","L",14],["J Hazlewood","BOWL",87,0,"","P:pp,mid","R",11],
+  ["P Cummins","BOWL",78,0,"","P:mid","R",13],["X Doherty","BOWL",68,0,"","S:mid","L",4],["S Marsh","OP",72,0,"anc","","L",7]]},
+ {f:"England", y:2019, p:[
+  ["J Roy","OP",91,0,"pp","","R",10],["J Bairstow","OP/WK",90,0,"pp","","R",11],["J Root","MID",92,0,"anc","","R",14],
+  ["E Morgan","MID",89,0,"fin","","L",11],["B Stokes","AR",95,0,"anc,fin","P:mid","L",14],["J Buttler","WK/MID",91,0,"fin","","R",13],
+  ["C Woakes","AR/BOWL",89,0,"","P:pp,mid","R",9],["L Plunkett","BOWL",85,0,"","P:mid","R",6],
+  ["A Rashid","BOWL",86,0,"","L:mid","R",9],["J Archer","BOWL",92,0,"","P:pp,death","R",12],["M Wood","BOWL",84,0,"","P:mid,death","R",9],
+  ["M Ali","AR",76,0,"pp","S:mid","L",10],["T Curran","BOWL",72,0,"","P:death","R",7],["J Vince","OP",70,0,"anc","","R",5]]},
+ {f:"New Zealand", y:2019, p:[
+  ["M Guptill","OP",84,0,"pp","","R",11],["H Nicholls","OP",80,0,"anc","","L",5],["K Williamson","MID",96,0,"anc","","R",14],
+  ["R Taylor","MID",90,0,"anc,fin","","R",11],["T Latham","WK",79,0,"fin","","L",8],["J Neesham","AR",84,0,"fin","P:mid","L",6],
+  ["C de Grandhomme","AR",82,0,"pp","P:mid","R",6],["M Santner","AR",80,0,"","S:mid","L",7],
+  ["T Boult","BOWL",94,0,"","P:pp,death","L",13],["L Ferguson","BOWL",91,0,"","P:mid,death","R",8],["M Henry","BOWL",87,0,"","P:pp","R",7],
+  ["T Southee","BOWL",76,0,"","P:pp,death","R",10],["I Sodhi","BOWL",70,0,"","L:mid","R",6],["C Munro","OP",72,0,"pp","","L",7]]},
+ {f:"India", y:2023, p:[
+  ["R Sharma","OP",93,0,"pp","","R",15],["S Gill","OP",86,0,"anc","","R",12],["V Kohli","MID",97,0,"anc","","R",16],
+  ["S Iyer","MID",90,0,"anc,fin","","R",10],["KL Rahul","WK/MID",89,0,"anc,fin","","R",13],["S Yadav","MID",78,0,"fin","","R",11],
+  ["R Jadeja","AR",89,0,"fin","S:mid","L",13],["M Shami","BOWL",96,0,"","P:pp,mid","R",12],
+  ["J Bumrah","BOWL",95,0,"","P:pp,death","R",14],["M Siraj","BOWL",86,0,"","P:pp","R",10],["K Yadav","BOWL",88,0,"","L:mid","L",9],
+  ["R Ashwin","BOWL",72,0,"","S:mid","R",12],["I Kishan","WK",70,0,"pp","","L",9],["S Thakur","AR",66,0,"fin","P:mid","R",5]]},
+ {f:"Australia", y:2023, p:[
+  ["T Head","OP",94,0,"pp","S:mid","L",12],["D Warner","OP",90,0,"pp","","L",14],["M Marsh","OP/AR",88,0,"pp","P:mid","R",11],
+  ["S Smith","MID",84,0,"anc","","R",14],["M Labuschagne","MID",83,0,"anc","","R",10],["G Maxwell","MID/AR",95,0,"fin","S:mid","R",13],
+  ["J Inglis","WK",81,0,"fin","","R",6],["M Starc","BOWL",87,0,"","P:pp,death","L",14],
+  ["P Cummins","BOWL",89,0,"","P:mid,death","R",13],["A Zampa","BOWL",92,0,"","L:mid","R",9],["J Hazlewood","BOWL",89,0,"","P:pp,mid","R",11],
+  ["C Green","AR",74,0,"anc","P:mid","R",8],["S Abbott","BOWL",72,0,"","P:death","R",5],["M Stoinis","AR",70,0,"fin","P:mid","R",9]]}
+];
+
+// Opponents: [name, bat, bowl, attackType P/S/B]
+const IPL_RIVALS = [
+  ["Mumbai",87,88,"P"],["Chennai",87,85,"S"],["Bangalore",89,80,"B"],["Kolkata",83,85,"S"],
+  ["Hyderabad",81,87,"P"],["Rajasthan",84,82,"B"],["Gujarat",85,87,"P"],
+  ["Delhi",86,86,"B"],["Punjab",85,84,"P"],["Lucknow",84,86,"S"],
+  ["Pune",83,83,"B"],["Kochi",81,82,"S"],["Ahmedabad",84,85,"P"]
+];
+const WC_RIVALS = [
+  ["Australia",91,92,"P"],["England",87,86,"B"],["South Africa",89,88,"P"],["New Zealand",87,88,"P"],
+  ["Pakistan",85,88,"P"],["Sri Lanka",83,82,"S"],["Bangladesh",79,81,"S"],["Afghanistan",80,87,"S"],["Netherlands",76,79,"B"]
+];
+
+// Pitch types: [key, label, batMod, paceMult, spinMult]
+const PITCHES = [
+  ["FLAT","Flat deck",+7,0.96,0.96],
+  ["GREEN","Green top",-5,1.10,0.92],
+  ["TURN","Turning track",-4,0.94,1.12],
+  ["SLOW","Slow & low",-6,0.98,1.06]
+];
+</script>
+<script>
+// ---------- config ----------
+const SLOTS = [
+  {r:"OP", label:"Opener", short:"OP"},{r:"OP", label:"Opener", short:"OP"},
+  {r:"MID", label:"Middle order", short:"MID"},{r:"MID", label:"Middle order", short:"MID"},{r:"MID", label:"Middle order", short:"MID"},
+  {r:"WK", label:"Wicketkeeper", short:"WK"},
+  {r:"AR", label:"All-rounder", short:"AR"},{r:"AR", label:"All-rounder", short:"AR"},
+  {r:"BOWL", label:"Bowler", short:"BWL"},{r:"BOWL", label:"Bowler", short:"BWL"},{r:"BOWL", label:"Bowler", short:"BWL"}
+];
+const MODES = {
+  ipl:{name:"IPL", target:"14–0", overseasCap:4, squads:()=>IPL_SQUADS, rivals:()=>IPL_RIVALS.slice(0,7),
+       stageName:"League stage", venueTitle:"Home conditions",
+       venueHint:"Seven of your fourteen games are at home. Prepare a surface your attack owns — and your batting can survive."},
+  wc:{name:"World Cup", target:"11–0", overseasCap:99, squads:()=>WC_SQUADS, rivals:()=>WC_RIVALS,
+      stageName:"Group stage", venueTitle:"Host conditions",
+      venueHint:"You choose where this World Cup is played. Home fixtures in the schedule are played on it — build for them."},
+  vs:{name:"Vs.", target:"3–0", overseasCap:4, squads:()=>IPL_SQUADS,
+      venueTitle:"Home conditions", venueHint:"Your home games in the series are played on this surface."}
+};
+const BAT_DESC = {pp:"powerplay aggressor", anc:"anchor", fin:"finisher"};
+const BOWL_TYPE = {P:"pace", S:"spin", L:"wrist-spin"};
+const PHASE_DESC = {pp:"new ball", mid:"middle overs", death:"death"};
+const PHASES = ["pp","mid","death"];
+const PHASE_LABEL = {pp:"PP", mid:"MID", death:"DEATH"};
+const VENUES = [
+  ["FLAT","Flat deck","Runs everywhere. Batting paradise — bowlers survive, nobody dominates."],
+  ["GREEN","Green top","Seam and carry. A pace battery owns this; spinners are passengers."],
+  ["TURN","Turning track","Grips from over one. Two spinners here is a stranglehold."],
+  ["SLOW","Slow & low","Cutters and squeeze. Suits canny spin, punishes pure hitters."]
+];
+const INTENTS = [
+  ["agg","Aggressive","High ceiling, high collapse risk. For teams that need upside."],
+  ["bal","Balanced","Play what's in front of you."],
+  ["cau","Cautious","Low variance. Strong sides protect their floor — perfection hates chaos."]
+];
+const INTENT_FX = {agg:{mean:+4, sd:19}, bal:{mean:0, sd:15}, cau:{mean:-4, sd:13}};
+const OPP_PITCH = {P:'GREEN', S:'TURN', B:'FLAT'};
+
+// ---------- fixture schedule (circle method round robin) ----------
+function buildSchedule(mode){
+  const rivals = MODES[mode].rivals();
+  const n = rivals.length + 1;
+  const idx = [...Array(n).keys()];
+  const half = [];
+  for (let r=0; r<n-1; r++){
+    const pairs = [];
+    for (let k=0; k<n/2; k++){
+      const a = idx[k], b = idx[n-1-k];
+      pairs.push(r%2===0 ? [a,b] : [b,a]);
+    }
+    half.push(pairs);
+    idx.splice(1,0,idx.pop());
+  }
+  const all = mode==='ipl' ? half.concat(half.map(rd=>rd.map(([a,b])=>[b,a]))) : half;
+  return all.map(pairs=>{
+    const mp = pairs.find(p=>p[0]===0||p[1]===0);
+    const home = mp[0]===0;
+    return {
+      mine:{opp:rivals[(home?mp[1]:mp[0])-1], home},
+      others: pairs.filter(p=>p!==mp).map(([a,b])=>({h:rivals[a-1], a:rivals[b-1]}))
+    };
+  });
+}
+function initStanding(mode){
+  const st = { 'You':{P:0,W:0,L:0,Pts:0,diff:0,me:true} };
+  MODES[mode].rivals().forEach(r=>{ st[r[0]]={P:0,W:0,L:0,Pts:0,diff:0}; });
+  return st;
+}
+function recordResult(st, name, won, margin){
+  const t = st[name]; t.P++; t.diff += won?margin:-margin;
+  if (won){ t.W++; t.Pts+=2; } else t.L++;
+}
+function simOtherMatch(st, h, a){
+  const SH=(h[1]+h[2])/2+1, SA=(a[1]+a[2])/2;
+  const p = Math.max(0.15, Math.min(0.85, 0.5+(SH-SA)*0.02));
+  const hWin = Math.random()<p;
+  const margin = Math.max(1, Math.round(Math.abs(gauss())*16 + Math.abs(SH-SA)*0.8));
+  recordResult(st, h[0], hWin, margin);
+  recordResult(st, a[0], !hWin, margin);
+}
+function sortedTable(st){
+  return Object.entries(st).map(([name,t])=>({name,...t}))
+    .sort((x,y)=> y.Pts-x.Pts || y.diff-x.diff);
+}
+function renderTable(){
+  if (!G.standing) return;
+  const rows = sortedTable(G.standing);
+  $('ltable').style.display='';
+  $('ltable').innerHTML = `<h4>${G.cfg.name} table · top 4 qualify</h4>` + rows.map((t,i)=>
+    `<div class="lt-row ${t.me?'me':''} ${i===3?'cut':''}">
+      <div class="lt-pos">${i+1}</div><div class="lt-team">${t.me?'You':t.name}</div>
+      <div class="lt-num">${t.W}–${t.L}</div>
+      <div class="lt-num">${t.diff>=0?'+':''}${(t.diff/Math.max(t.P,1)/30).toFixed(2)}</div>
+      <div class="lt-pts">${t.Pts}</div>
+    </div>`).join('');
+}
+const DIFFS = {
+  easy:{o:-2, edge:1.5, purse:106, label:"Easy", emoji:"🟢", note:"Soft opponents, deep pockets. Learn the ropes."},
+  medium:{o:2.5, edge:2.5, purse:94, label:"Medium", emoji:"🟠", note:"The real game. A fair purse, hostile away days."},
+  hard:{o:5.5, edge:3.0, purse:88, label:"Hard", emoji:"🔴", note:"Strong sides everywhere and the purse pinches."},
+  impossible:{o:7.5, edge:3.5, purse:84, label:"Impossible", emoji:"💀", note:"Champions in every city, pocket change to fight them. Winning here is legend."}
+};
+const WC_PURSE_BONUS = 10; // World Cup pools are legend-priced
+const MIN_COST = 4;
+// [playerKey or null, question, options, correctIdx, factLine]
+
+let selectedDiff = 'medium';
+
+// ---------- state / utils ----------
+let G = null;
+const $ = id => document.getElementById(id);
+const show = id => { document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on')); $(id).classList.add('on'); window.scrollTo(0,0); };
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const gauss = () => (Math.random()+Math.random()+Math.random()+Math.random()-2)*1.75;
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function renderDiff(){
+  $('diff-row').innerHTML = Object.entries(DIFFS).map(([k,d])=>
+    `<button class="diff-chip ${k==='impossible'?'imp':''} ${selectedDiff===k?'on':''}" onclick="setDiff('${k}')">${d.label}</button>`).join('');
+  $('diff-note').textContent = DIFFS[selectedDiff].note;
+}
+function setDiff(k){ selectedDiff=k; renderDiff(); }
+renderDiff();
+
+function scoutLine(pl){
+  const bits = [];
+  const bat = pl[4] ? pl[4].split(',').map(t=>BAT_DESC[t]).join(', ') : '';
+  if (bat) bits.push((pl[6]==='L'?'LHB':'RHB')+' · '+bat);
+  else bits.push(pl[6]==='L'?'LHB':'RHB');
+  if (pl[5]){
+    const [ty,phs] = pl[5].split(':');
+    bits.push(BOWL_TYPE[ty]+' · '+phs.split(',').map(p=>PHASE_DESC[p]).join(', '));
+  }
+  return bits.join('  |  ');
+}
+
+// ---------- draft ----------
+function initDraftCtx(){
+  G.slot=0; G.xi=[]; G.used=new Set(); G.rerolls=3; G.overseas=0; G.duo=[null,null]; G.duoSel=0;
+  G.purse = DIFFS[G.diff].purse + (G.mode==='wc' ? WC_PURSE_BONUS : 0);
+  G.scouted = {};
+}
+function maxAffordable(){ return G.purse - MIN_COST*(10 - G.slot); }
+function pickable(squad){ return eligible(squad).filter(({pl})=>pl[7] <= maxAffordable()); }
+function startGame(mode){
+  G = { mode, cfg:MODES[mode], vs:false, diff:selectedDiff, log:[] };
+  initDraftCtx();
+  $('pill-overseas').style.display = mode==='ipl' ? '' : 'none';
+  $('draft-logo').innerHTML = G.cfg.target.replace('–','<em>–</em>');
+  show('draft'); dealSquads();
+}
+function startVs(){
+  G = { mode:'vs', cfg:MODES.vs, vs:true, diff:selectedDiff, log:[], teams:[], activePlayer:0 };
+  initDraftCtx();
+  $('pill-overseas').style.display = '';
+  $('draft-logo').innerHTML = 'P1 <em>draft</em>';
+  show('draft'); dealSquads();
+}
+function beginPlayer2(){
+  G.activePlayer = 1;
+  initDraftCtx();
+  $('draft-logo').innerHTML = 'P2 <em>draft</em>';
+  show('draft'); dealSquads();
+}
+
+function eligible(squad){
+  const role = SLOTS[G.slot].r;
+  return squad.p.map((pl,i)=>({pl,i})).filter(({pl,i})=>{
+    if (G.used.has(squad.f+squad.y+'#'+i)) return false;
+    if (!pl[1].split('/').includes(role)) return false;
+    if (G.cfg.overseasCap<11 && pl[3]===1 && G.overseas>=G.cfg.overseasCap) return false;
+    return true;
+  });
+}
+function dealSquads(){
+  const valid = shuffle(G.cfg.squads().filter(s=>pickable(s).length>0));
+  if (valid.length>=2){
+    let a = valid[0], b = valid[1];
+    if (G.duo[0] && valid.length>2 && ((a===G.duo[0]&&b===G.duo[1])||(a===G.duo[1]&&b===G.duo[0]))) b = valid[2];
+    G.duo = [a,b];
+  } else G.duo = [valid[0], valid[0]];
+  G.duoSel = 0;
+  renderDraft();
+}
+function selectDuo(k){ G.duoSel = k; renderDraft(); }
+
+function renderDraft(){
+  fmSyncDraft();
+  const slot = SLOTS[G.slot];
+  $('slot-eyebrow').textContent = (G.vs?`Player ${G.activePlayer+1} · `:'')+`Pick ${G.slot+1} of 11`;
+  $('slot-title').textContent = slot.label;
+  $('pill-rerolls').innerHTML = `Re-spins <b>${G.rerolls}</b>`;
+  $('pill-overseas').innerHTML = `Overseas <b>${G.overseas}/${G.cfg.overseasCap}</b>`;
+  $('pill-purse').innerHTML = `Purse <b>${G.purse}</b>`;
+  $('btn-reroll').disabled = G.rerolls<=0;
+  $('xi-strip').innerHTML = SLOTS.map((s,i)=>`<div class="xi-dot ${i<G.slot?'done':(i===G.slot?'now':'')}"></div>`).join('');
+
+  const same = G.duo[0]===G.duo[1];
+  $('squad-duo').innerHTML = G.duo.map((s,k)=>{
+    if (same && k===1) return '';
+    return `<button class="duo-tab ${G.duoSel===k?'on':''}" onclick="selectDuo(${k})" ${same?'style="grid-column:1/-1"':''}>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <span class="duo-f">${s.f}</span><span class="duo-y">${s.y}</span></div>
+      <div class="duo-n">${pickable(s).length} you can afford for this slot</div>
+    </button>`;
+  }).join('');
+
+  const squad = G.duo[G.duoSel];
+  const cap = maxAffordable();
+  const rows = eligible(squad).map(({pl,i})=>{
+    const ov = (G.cfg.overseasCap<11 && pl[3]===1) ? `<span class="p-ov">OVS</span>` : '';
+    const broke = pl[7] > cap;
+    const key = squad.f+squad.y+'#'+i;
+    return `<div class="p-row ${broke?'broke':''}" onclick="pick(${i})" role="button">
+      <div class="p-hand">${pl[6]==='L'?'LHB':'RHB'}</div>
+      <div style="min-width:0"><div class="p-name">${pl[0]}</div><div class="p-scout">${scoutLine(pl)}</div></div>
+      ${scoutBadge(key, pl[2])}${ov}<div class="p-cost">${pl[7]}</div>
+    </div>`;
+  }).join('');
+  $('squad-card').innerHTML = `
+    <div class="squad-tag" style="padding-top:12px">No ratings shown — the number is the price of the name, not the season</div>
+    <div class="players">${rows}</div>`;
+  const card = $('squad-card');
+  card.style.animation='none'; void card.offsetHeight; card.style.animation='';
+}
+
+function pick(i){
+  const squad = G.duo[G.duoSel];
+  const pl = squad.p[i];
+  if (pl[7] > maxAffordable()) return;
+  G.purse -= pl[7];
+  G.used.add(squad.f+squad.y+'#'+i);
+  if (G.cfg.overseasCap<11 && pl[3]===1) G.overseas++;
+  G.xi.push({ name:pl[0], rating:pl[2], role:SLOTS[G.slot].short, src:`${squad.f} ${squad.y}`,
+              bat:pl[4]?pl[4].split(','):[], bowl:pl[5], hand:pl[6], cost:pl[7], overseas:pl[3]===1 });
+  G.slot++;
+  if (G.slot>=11) return openTactics();
+  if ([3,6,9].includes(G.slot)) return showChallenge();
+  dealSquads();
+}
+
+// ---------- scout challenge ----------
+const CHALLENGE_REWARD = 6;
+const SCOUT_FEE = 2;
+function formBand(r){
+  if (r>=90) return ['On fire','pf-fire'];
+  if (r>=85) return ['In good touch','pf-good'];
+  if (r>=78) return ['Steady','pf-ok'];
+  return ['Struggling','pf-bad'];
+}
+function canScout(){ return G.purse - SCOUT_FEE >= MIN_COST*(11 - G.slot); }
+function scoutPlayer(key, rating){
+  if (G.scouted[key]) return;
+  if (!canScout()) return;
+  G.purse -= SCOUT_FEE;
+  G.scouted[key] = formBand(rating);
+  renderDraft();
+}
+function scoutBadge(key, rating){
+  if (G.scouted[key]){
+    const [label, cls] = G.scouted[key];
+    return `<span class="p-form ${cls}">${label}</span>`;
+  }
+  return canScout()
+    ? `<button class="p-eye" onclick="event.stopPropagation();scoutPlayer('${key}',${rating})">👁 ₵${SCOUT_FEE}</button>`
+    : '';
+}
+function buildChallenge(){
+  const pool = G.cfg.squads();
+  for (let tries=0; tries<60; tries++){
+    const squads = shuffle(pool.slice()).slice(0,3);
+    const opts = squads.map(sq=>{
+      const p = rnd(sq.p);
+      return {name:p[0], src:`${sq.f} ${sq.y}`, rating:p[2]};
+    });
+    const sorted = [...opts].sort((a,b)=>b.rating-a.rating);
+    if (sorted[0].rating - sorted[1].rating >= 5){
+      return {opts, correct: opts.indexOf(sorted[0]), answered:false};
+    }
+  }
+  return null;
+}
+function showChallenge(){
+  G.chal = buildChallenge();
+  if (!G.chal) return dealSquads();
+  $('chal-result').textContent=''; $('chal-result').className='chal-result';
+  $('chal-continue').style.visibility='hidden';
+  $('chal-opts').innerHTML = G.chal.opts.map((o,k)=>
+    `<button class="chal-opt" id="chal-${k}" onclick="answerChallenge(${k})">
+      <span class="chal-nm">${o.name}</span><span class="chal-src">${o.src}</span>
+    </button>`).join('');
+  show('challenge');
+}
+function answerChallenge(k){
+  if (G.chal.answered) return;
+  G.chal.answered = true;
+  const right = k===G.chal.correct;
+  $('chal-'+G.chal.correct).classList.add('right');
+  if (!right) $('chal-'+k).classList.add('wrong');
+  const res = $('chal-result');
+  if (right){ G.purse += CHALLENGE_REWARD; res.textContent = `Sharp eye. ₵${CHALLENGE_REWARD} added to the purse.`; res.classList.add('good'); }
+  else { res.textContent = 'The scouts saw it differently. No funds this time.'; res.classList.add('bad'); }
+  $('chal-continue').style.visibility='visible';
+}
+function challengeContinue(){ show('draft'); dealSquads(); }
+
+function reroll(){ if (G.rerolls>0){ G.rerolls--; dealSquads(); } }
+function quitToHome(){ if (typeof roomPoll!=='undefined' && roomPoll){ clearInterval(roomPoll); roomPoll=null; } G=null; show('home'); }
+function handoffContinue(){ if (G && G.lg) return beginLgDraft(); beginPlayer2(); }
+
+// ---------- tactics ----------
+function openTactics(){
+  G.order = [0,1,2,3,5,4,6,7,8,9,10];
+  G.bowlers = G.xi.map((p,i)=>({i,spec:p.bowl})).filter(b=>b.spec);
+  G.assign = {};
+  const counts = {pp:0, mid:0, death:0};
+  for (const b of G.bowlers){
+    const phs = b.spec.split(':')[1].split(',');
+    let best = phs[0];
+    for (const ph of phs){ if (counts[ph] < counts[best]) best = ph; }
+    G.assign[b.i] = best; counts[best]++;
+  }
+  for (const ph of PHASES){
+    if (counts[ph]===0){
+      const donor = G.bowlers.find(b=>counts[G.assign[b.i]]>1);
+      if (donor){ counts[G.assign[donor.i]]--; G.assign[donor.i]=ph; counts[ph]++; }
+    }
+  }
+  G.captain = 0; G.venue = null; G.intent = "bal"; G.swapSel = -1;
+  G.vc = defaultVc();
+  $('venue-title').innerHTML = `${G.cfg.venueTitle} <span>Pick your pitch</span>`;
+  $('venue-hint').textContent = G.cfg.venueHint;
+  renderTactics();
+  show('tactics');
+}
+function batTagStr(p){ return p.bat.map(t=>BAT_DESC[t]).join(', ') || '—'; }
+
+function renderTactics(){
+  $('order-list').innerHTML = G.order.map((xiIdx,pos)=>{
+    const p = G.xi[xiIdx];
+    return `<button class="ord-row ${G.swapSel===pos?'sel':''}" onclick="tapOrder(${pos})">
+      <div class="ord-num">${pos+1}</div>
+      <div><div class="ord-nm">${p.name} <span style="color:var(--dim);font-size:11px">${p.hand==='L'?'LHB':'RHB'}</span></div></div>
+      <div class="ord-tags">${batTagStr(p)}</div>
+    </button>`;
+  }).join('');
+  $('bowl-list').innerHTML = G.bowlers.map(b=>{
+    const p = G.xi[b.i];
+    const [ty,phs] = b.spec.split(':');
+    return `<div class="bowl-row">
+      <div><div class="bowl-nm">${p.name}</div>
+      <div class="bowl-sub">${BOWL_TYPE[ty]} · best in: ${phs.split(',').map(x=>PHASE_DESC[x]).join(', ')}</div></div>
+      <div class="phase-btns">${PHASES.map(ph=>
+        `<button class="ph ${G.assign[b.i]===ph?'on':''}" onclick="setPhase(${b.i},'${ph}')">${PHASE_LABEL[ph]}</button>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  $('venue-grid').innerHTML = VENUES.map(v=>
+    `<button class="opt-card ${G.venue===v[0]?'on':''}" onclick="setVenue('${v[0]}')">
+      <div class="opt-nm">${v[1]}</div><div class="opt-sub">${v[2]}</div>
+    </button>`).join('');
+  $('intent-grid').innerHTML = INTENTS.map(it=>
+    `<button class="opt-card ${G.intent===it[0]?'on':''}" onclick="setIntent('${it[0]}')">
+      <div class="opt-nm">${it[1]}</div><div class="opt-sub">${it[2]}</div>
+    </button>`).join('');
+  $('cap-list').innerHTML = G.xi.map((p,i)=>
+    `<button class="cap-row ${G.captain===i?'sel':''}" onclick="setCaptain(${i})">
+      <div>${p.name}</div><div class="c-badge">${G.captain===i?'CAPTAIN':''}</div>
+    </button>`).join('');
+  $('vc-list').innerHTML = G.xi.map((p,i)=>
+    i===G.captain ? '' :
+    `<button class="cap-row ${G.vc===i?'sel':''}" onclick="setVc(${i})">
+      <div>${p.name}</div><div class="c-badge">${G.vc===i?'VICE':''}</div>
+    </button>`).join('');
+  renderFieldMap('fieldmap-tac', G.xi, {captain:G.captain, vc:G.vc});
+}
+function defaultVc(){
+  let best = -1;
+  G.xi.forEach((p,i)=>{ if (i!==G.captain && (best===-1 || p.rating>G.xi[best].rating)) best=i; });
+  return best;
+}
+function setVc(i){ if (i===G.captain) return; G.vc=i; renderTactics(); }
+function tapOrder(pos){
+  if (G.swapSel===-1){ G.swapSel=pos; }
+  else if (G.swapSel===pos){ G.swapSel=-1; }
+  else { const t=G.order[G.swapSel]; G.order[G.swapSel]=G.order[pos]; G.order[pos]=t; G.swapSel=-1; }
+  renderTactics();
+}
+function setPhase(i,ph){ G.assign[i]=ph; renderTactics(); }
+function setCaptain(i){ G.captain=i; if (G.vc===i) G.vc=defaultVc(); renderTactics(); }
+function setVenue(v){ G.venue=v; renderTactics(); }
+function setIntent(it){ G.intent=it; renderTactics(); }
+
+// ---------- team field map ----------
+const FM_ROWS = [[5],[0,1],[2,3,4],[6,7],[8,9,10]];
+const TEAM_COLORS = {
+  "Chennai Super Kings":"#f9cd05","Mumbai Indians":"#2b6cb8","Royal Challengers Bangalore":"#d51820",
+  "Kolkata Knight Riders":"#5c2e91","Sunrisers Hyderabad":"#f26522","Rajasthan Royals":"#e73895",
+  "Delhi Capitals":"#2561ae","Kings XI Punjab":"#dd1f2d","Deccan Chargers":"#8e9db1",
+  "Gujarat Titans":"#77c8f2","Lucknow Super Giants":"#00b5e0",
+  "West Indies":"#7a0c2e","India":"#3f8ae0","Pakistan":"#0f7a3d","Sri Lanka":"#1b3f8f",
+  "South Africa":"#1a7548","Australia":"#ffc324","England":"#c8102e","New Zealand":"#8b95a5"
+};
+function teamColorOf(src){
+  if (!src) return null;
+  const f = src.slice(0, src.lastIndexOf(' '));
+  return TEAM_COLORS[f] || null;
+}
+function hexA(hex, a){
+  const n = parseInt(hex.slice(1),16);
+  return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`;
+}
+function renderFieldMap(elId, xi, opts){
+  opts = opts || {};
+  const el = $(elId);
+  if (!el) return;
+  el.innerHTML = FM_ROWS.map(row => '<div class="fm-row">' + row.map(i=>{
+    const p = xi[i];
+    if (!p) return `<div class="fm-slot ph"><div class="fm-role">${SLOTS[i].label}</div><div class="fm-name">— open —</div></div>`;
+    let cls = '';
+    if (opts.tint){
+      cls = p.rating>=90 ? 'fm-fire' : p.rating>=85 ? 'fm-good' : p.rating<78 ? 'fm-bad' : '';
+    }
+    const badge = opts.captain===i ? '<span class="fm-badge">C</span>'
+                : opts.vc===i ? '<span class="fm-badge vc">VC</span>' : '';
+    const meta = opts.tint ? `<div class="fm-meta">${p.rating} · ₵${p.cost}</div>`
+               : opts.meta ? `<div class="fm-meta">₵${p.cost}</div>` : '';
+    const tc = teamColorOf(p.src);
+    const tstyle = tc ? ` style="border-top-color:${tc};background:linear-gradient(180deg,${hexA(tc,.28)},rgba(8,20,13,.85) 55%)"` : '';
+    return `<div class="fm-slot ${cls}"${tstyle}>${badge}<div class="fm-role">${SLOTS[i].label}</div>
+      <div class="fm-name">${p.name}</div>${meta}</div>`;
+  }).join('') + '</div>').join('');
+}
+function toggleFieldMap(){
+  const w = $('fm-wrap-draft');
+  w.classList.toggle('closed');
+  if (!w.classList.contains('closed')) renderFieldMap('fieldmap-draft', G.xi, {meta:true});
+}
+function fmSyncDraft(){
+  const w = $('fm-wrap-draft');
+  if (w && w.classList && !w.classList.contains('closed')) renderFieldMap('fieldmap-draft', G.xi, {meta:true});
+}
+
+function snapshotTeam(name){
+  return { name, xi:G.xi, order:G.order, bowlers:G.bowlers, assign:G.assign,
+           captain:G.captain, vc:G.vc, venue:G.venue, intent:G.intent };
+}
+function confirmTactics(){
+  const counts = {pp:0,mid:0,death:0};
+  Object.values(G.assign).forEach(ph=>counts[ph]++);
+  for (const ph of PHASES){
+    if (counts[ph]===0){ $('tac-error').textContent = `No one is bowling the ${PHASE_DESC[ph]} overs.`; return; }
+  }
+  if (!G.venue){ $('tac-error').textContent = 'Choose your home conditions.'; return; }
+  $('tac-error').textContent='';
+  if (G.lg) return lgTeamLocked();
+  if (G.room) return roomTeamLocked();
+  if (G.vs){
+    G.teams.push(snapshotTeam(`Player ${G.activePlayer+1}`));
+    if (G.activePlayer===0){
+      $('handoff-title').textContent = 'Player 1 locked in';
+      show('handoff');
+    } else {
+      initVsSeries();
+    }
+  } else {
+    G.team = snapshotTeam('You');
+    initSoloSeason();
+  }
+}
+
+// ---------- engine (team-centric) ----------
+function teamComposite(T, pitch, oppType){
+  const spec = { pp:[0,[1,1,.55]], mid:[2,[.5,1,1,1,.6]], death:[4,[.4,.8,1,1,.6]] };
+  const boost = { pp:{tag:'pp',m:1.07}, mid:{tag:'anc',m:1.06}, death:{tag:'fin',m:1.09} };
+  const bp = {};
+  for (const ph of PHASES){
+    const [start,ws] = spec[ph];
+    let sum=0, wsum=0;
+    ws.forEach((w,k)=>{
+      const p = T.xi[T.order[start+k]];
+      let r = p.rating;
+      if (p.bat.includes(boost[ph].tag)) r *= boost[ph].m;
+      else if (ph==='death' && p.bat.includes('anc')) r *= 0.94;
+      else if (ph==='pp' && p.bat.includes('fin')) r *= 0.96;
+      if (oppType==='S'){ if (p.bat.includes('anc')) r*=1.03; if (p.bat.includes('pp')) r*=0.975; }
+      if (oppType==='P'){ if (p.bat.includes('pp')) r*=1.02; }
+      sum += r*w; wsum += w;
+    });
+    bp[ph] = sum/wsum;
+  }
+  const bo = {};
+  for (const ph of PHASES){
+    const crew = T.bowlers.filter(b=>T.assign[b.i]===ph);
+    if (!crew.length){ bo[ph]=62; continue; }
+    let sum=0;
+    for (const b of crew){
+      const p = T.xi[b.i];
+      const [ty,phsStr] = b.spec.split(':');
+      let r = p.rating * (phsStr.split(',').includes(ph) ? 1.07 : 0.86);
+      r *= (ty==='P' ? pitch[3] : pitch[4]);
+      sum += r;
+    }
+    bo[ph] = sum/crew.length;
+  }
+  const top4 = T.order.slice(0,4).map(i=>T.xi[i].hand);
+  const mix = (top4.includes('L') && top4.includes('R')) ? 1.2 : 0;
+  const capBonus = T.xi[T.captain].rating>=90 ? 1.4 : 0.5;
+  return { bp, bo, mix,
+    bat: bp.pp*0.35 + bp.mid*0.40 + bp.death*0.25 + capBonus + mix,
+    bowl: bo.pp*0.35 + bo.mid*0.40 + bo.death*0.25 + capBonus };
+}
+function attackCounts(T){
+  const spin = T.bowlers.filter(b=>['S','L'].includes(b.spec[0])).length;
+  return {spin, pace:T.bowlers.length-spin};
+}
+function weightedPick(list){
+  const tot = list.reduce((s,p)=>s+p.rating*p.rating,0);
+  let r = Math.random()*tot;
+  for (const p of list){ r -= p.rating*p.rating; if (r<=0) return p; }
+  return list[list.length-1];
+}
+function starFor(T, score, forceBat){
+  const lowScore = score < 150;
+  if (!forceBat && lowScore && Math.random()<0.7){
+    const s = weightedPick(T.bowlers.map(b=>T.xi[b.i]));
+    const wk = 3 + (Math.random()<0.3?1:0);
+    G.wkTally[s.name] = (G.wkTally[s.name]||0) + wk;
+    return {p:s, isBowler:true, str:`${s.name} ${wk}/${14+Math.floor(Math.random()*16)}`};
+  }
+  const s = weightedPick(T.order.slice(0,7).map(i=>T.xi[i]));
+  const runs = Math.round(score*(0.26+Math.random()*0.16));
+  const balls = Math.max(Math.round(runs/(1.3+Math.random()*0.6)), Math.round(runs*0.45));
+  G.runTally[s.name] = (G.runTally[s.name]||0) + runs;
+  return {p:s, isBowler:false, str:`${s.name} ${runs}(${balls})`};
+}
+
+// ---------- solo match ----------
+function playMatch(fx, label){
+  const T = G.team;
+  const D = DIFFS[G.diff];
+  const opp = fx.opp;
+  const oppType = opp[3]||'B';
+  const pitch = fx.home ? PITCHES.find(p=>p[0]===T.venue)
+              : (Math.random()<0.7 ? PITCHES.find(p=>p[0]===OPP_PITCH[oppType]) : rnd(PITCHES));
+  const edge = fx.home ? 0 : D.edge;
+  const c = teamComposite(T, pitch, oppType);
+  const fx2 = INTENT_FX[T.intent];
+  const oppBat = opp[1]+D.o+edge, oppBowl = opp[2]+D.o+edge;
+
+  const yourScore = Math.round(Math.max(85, Math.min(245, 158 + (c.bat - oppBowl)*1.7 + pitch[2] + fx2.mean + gauss()*fx2.sd)));
+  const oppScore  = Math.round(Math.max(85, Math.min(245, 158 + (oppBat - c.bowl)*1.7 + pitch[2] + gauss()*15)));
+  let win = yourScore>oppScore;
+  if (yourScore===oppScore) win = Math.random()<0.5;
+  const yourWk = Math.max(2, Math.min(10, Math.round(10-(yourScore-125)/15 + gauss())));
+  const oppWk  = Math.max(2, Math.min(10, Math.round(10-(oppScore-125)/15 + gauss())));
+
+  const st = starFor(T, yourScore, !win || yourScore>=150);
+  const br = weightedPick(T.order.slice(0,6).map(i=>T.xi[i]));
+  G.runTally[br.name] = (G.runTally[br.name]||0) + 15 + Math.floor(Math.random()*30);
+  if (!st.isBowler){
+    const bs = weightedPick(T.bowlers.map(b=>T.xi[b.i]));
+    G.wkTally[bs.name] = (G.wkTally[bs.name]||0) + 1 + Math.floor(Math.random()*2);
+  }
+  const m = {kind:'solo', opp:opp[0], oppType, label, pitch, home:fx.home, yourScore, yourWk, oppScore, oppWk, win,
+             star:st.str, starP:st.p, starIsBowler:st.isBowler, c};
+  m.comm = commentary(m, T);
+  return m;
+}
+
+// ---------- commentary ----------
+function commentary(m, T){
+  const lines = [];
+  const {spin, pace} = attackCounts(T);
+  const deathCrew = T.bowlers.filter(b=>T.assign[b.i]==='death');
+  const deathSpecialist = deathCrew.some(b=>b.spec.split(':')[1].includes('death'));
+  const ppCrew = T.bowlers.filter(b=>T.assign[b.i]==='pp');
+  const ppSpecialist = ppCrew.some(b=>b.spec.split(':')[1].includes('pp'));
+  const bestBowler = ph => { const c=T.bowlers.filter(b=>T.assign[b.i]===ph); return c.length?T.xi[c.reduce((a,b)=>T.xi[a.i].rating>T.xi[b.i].rating?a:b).i]:null; };
+
+  if (m.pitch[0]==='TURN' && spin>=2){
+    const s = bestBowler('mid');
+    lines.push([m.win?3:1, `${m.home?'Your home turner':'A turning track'} and ${spin} spinners — ${s?`<b>${s.name}</b> made the middle overs a stranglehold`:'the middle overs were a stranglehold'}.`]);
+  }
+  if (m.pitch[0]==='TURN' && spin<=1){
+    lines.push([m.win?1:3, `A raging turner and only ${spin===1?'one spinner':'no spinners'} in the XI — the surface bowled for the other side.`]);
+  }
+  if (m.pitch[0]==='GREEN' && pace>=3){
+    const s = bestBowler('pp');
+    lines.push([m.win?3:1, `Green top, pace battery — ${s?`<b>${s.name}</b> made the new ball talk`:'the seamers made the new ball talk'}.`]);
+  }
+  if (m.pitch[0]==='GREEN' && spin>=3){
+    lines.push([m.win?1:3, `Seam movement everywhere and a spin-heavy attack — wrong tools for a green top.`]);
+  }
+  if (!deathSpecialist){
+    lines.push([m.win?1:4, `No death specialist: the last four overs leaked ${34+Math.floor(Math.random()*22)}. That's a tactics problem, not a talent one.`]);
+  } else if (m.win && m.oppScore < m.yourScore - 15){
+    const s = bestBowler('death');
+    if (s) lines.push([2, `<b>${s.name}</b> closed the innings like a specialist should — the death overs were never a contest.`]);
+  }
+  if (!ppSpecialist && !m.win){
+    lines.push([3, `Nobody built for the new ball up front — their openers cashed the powerplay.`]);
+  }
+  if (T.intent==='agg' && !m.win && m.yourWk>=8){
+    lines.push([4, `The aggressive blueprint backfired — wickets in clumps chasing a score that patience wins.`]);
+  }
+  if (T.intent==='agg' && m.win && m.yourScore>=190){
+    lines.push([3, `Aggression paid: ${m.yourScore} on the board buries most sides before the chase starts.`]);
+  }
+  if (T.intent==='cau' && m.win && (m.yourScore-m.oppScore)<=12){
+    lines.push([3, `Tight finish, but the cautious approach kept enough wickets back to see it home.`]);
+  }
+  if (m.oppType==='S' && m.win){
+    const anc = T.order.slice(0,5).map(i=>T.xi[i]).find(p=>p.bat.includes('anc'));
+    if (anc) lines.push([2, `Against a spin-heavy attack, <b>${anc.name}</b>'s anchoring took the sting out of the middle overs.`]);
+  }
+  if (m.oppType==='S' && !m.win){
+    lines.push([2, `${m.opp}'s spinners choked the scoring — hitters without an anchor is a bad matchup on this day.`]);
+  }
+  if (m.c.mix>0 && m.win && Math.random()<0.35){
+    lines.push([1, `The left-right pairing up top kept scrambling their lines all innings.`]);
+  }
+  if (m.home && m.win && Math.random()<0.4){
+    lines.push([1, `Home conditions, home result — the surface you prepared did its job.`]);
+  }
+  if (m.starIsBowler){
+    lines.push([1, `<b>${m.starP.name}</b> made a low total feel like a mountain.`]);
+  } else if (m.win){
+    lines.push([1, `<b>${m.starP.name}</b> set the tone — the rest batted around it.`]);
+  } else {
+    lines.push([1, `<b>${m.starP.name}</b> fought alone; nobody stayed with them.`]);
+  }
+  lines.sort((a,b)=>b[0]-a[0]);
+  return lines[0][1];
+}
+
+// ---------- solo season (step machine) ----------
+function initSoloSeason(){
+  G.runTally={}; G.wkTally={}; G.ko=[]; G.log=[];
+  lbPosted = false;
+  G.sched = buildSchedule(G.mode);
+  G.standing = initStanding(G.mode);
+  G.pendingRound = null;
+  G.sim = { idx:0, w:0, l:0, phase:'league', koIdx:0, koOpps:null, myPos:0, usedQ2:false, trophy:false };
+  $('sim-mode-chip').textContent = `${G.cfg.name} · ${DIFFS[G.diff].label}`;
+  $('sim-eyebrow').textContent = G.cfg.stageName;
+  $('feed').innerHTML=''; $('timeout').style.display='none';
+  $('fieldmap-sim').style.display='';
+  renderFieldMap('fieldmap-sim', G.xi, {captain:G.captain, vc:G.vc});
+  $('match-grid').innerHTML = Array.from({length:G.sched.length},()=>`<div class="m-tile"></div>`).join('');
+  $('live-record').innerHTML = `0<span class="dash">–</span>0`;
+  $('btn-next').textContent = 'Play first match ▸';
+  $('btn-next').style.display='';
+  $('btn-skip').style.display='';
+  show('sim');
+}
+
+function nextStep(){
+  const s = G.sim;
+  if (!s || s.phase==='done'){ return G.vs ? showVsResult() : showResult(); }
+  if (G.pendingRound){
+    if (G.fast) timeoutChoose(1);
+    return;
+  }
+  if (s.phase==='league'){
+    if (!G.windowDone && s.idx === Math.floor(G.sched.length/2)){
+      G.windowDone = true;
+      G.purse = (G.purse||0) + 8;
+      return openWindow();
+    }
+    const rd = G.sched[s.idx];
+    const m = playMatch(rd.mine, `Match ${s.idx+1}`);
+    const closeGame = Math.abs(m.yourScore - m.oppScore) <= 12;
+    if (closeGame && !G.fast){
+      G.pendingRound = {m, rd};
+      return showTimeout(m);
+    }
+    completeRound(m, rd);
+  } else if (s.phase==='ko'){
+    const koEntry = s.koOpps[s.koIdx];
+    const m = playMatch({opp:koEntry.opp, home:false}, koEntry.label);
+    G.ko.push(m); G.log.push(m); feedCard(m, true);
+    if (m.win){
+      if (koEntry.label==='Final') s.trophy = true;
+      s.koIdx++;
+    } else {
+      if (G.mode==='ipl' && koEntry.label==='Qualifier 1' && !s.usedQ2){
+        s.usedQ2 = true;
+        s.koOpps = s.koOpps.slice(0,s.koIdx+1)
+          .concat([{label:'Qualifier 2', opp:s.q2Opp}, {label:'Final', opp:s.finalOpp}]);
+        s.koIdx++;
+      } else {
+        s.koIdx = s.koOpps.length;
+      }
+    }
+    if (s.koIdx >= s.koOpps.length || s.trophy){
+      s.phase='done';
+      $('btn-next').textContent = 'See final result ▸';
+      $('btn-skip').style.display='none';
+    } else {
+      $('btn-next').textContent = `Play ${s.koOpps[s.koIdx].label} ▸`;
+    }
+  }
+}
+
+function completeRound(m, rd){
+  const s = G.sim;
+  m.win ? s.w++ : s.l++;
+  const margin = Math.max(1, Math.abs(m.yourScore-m.oppScore));
+  recordResult(G.standing, 'You', m.win, margin);
+  recordResult(G.standing, m.opp, !m.win, margin);
+  rd.others.forEach(o=>simOtherMatch(G.standing, o.h, o.a));
+  const tile = $('match-grid').children[s.idx];
+  tile.classList.add(m.win?'w':'l'); tile.textContent = m.win?'W':'L';
+  $('live-record').innerHTML = `${s.w}<span class="dash">–</span>${s.l}`;
+  G.log.push(m); feedCard(m);
+  renderTable();
+  s.idx++;
+  if (s.idx >= G.sched.length) return endOfLeague();
+  $('btn-next').textContent = 'Next match ▸';
+}
+
+function endOfLeague(){
+  const s = G.sim;
+  const table = sortedTable(G.standing);
+  s.myPos = table.findIndex(t=>t.me) + 1;
+  s.finalTable = table;
+  const rivalByName = {}; G.cfg.rivals().forEach(r=>{ rivalByName[r[0]] = r; });
+  const teamAt = pos => { const t = table[pos-1]; return (t && !t.me) ? rivalByName[t.name] : null; };
+  const firstRival = positions => { for (const p of positions){ const t=teamAt(p); if (t) return t; } return G.cfg.rivals()[0]; };
+  if (s.myPos > 4){
+    s.phase='done';
+    $('btn-next').textContent = 'See final result ▸';
+    $('btn-skip').style.display='none';
+    return;
+  }
+  s.phase='ko';
+  $('sim-eyebrow').textContent = G.mode==='ipl' ? 'Playoffs' : 'Knockouts';
+  if (G.mode==='ipl'){
+    if (s.myPos<=2){
+      const other = firstRival([s.myPos===1?2:1, 3, 4]);
+      const third = firstRival([3, 4, 2]);
+      s.q2Opp = third; s.finalOpp = third;
+      s.koOpps = [{label:'Qualifier 1', opp:other}, {label:'Final', opp:third}];
+    } else {
+      const otherLow = firstRival([s.myPos===3?4:3, 2]);
+      s.q2Opp = firstRival([2,1]); s.finalOpp = firstRival([1,2]);
+      s.koOpps = [{label:'Eliminator', opp:otherLow}, {label:'Qualifier 2', opp:s.q2Opp}, {label:'Final', opp:s.finalOpp}];
+    }
+  } else {
+    const sfOpp = firstRival([5 - s.myPos, 4, 1]);
+    const oa = firstRival([s.myPos===2?1:2, 1]), ob = firstRival([s.myPos===3?4:3, 4]);
+    const otherWinner = Math.random() < 0.5+(((oa[1]+oa[2])-(ob[1]+ob[2]))/2)*0.02 ? oa : ob;
+    s.koOpps = [{label:'Semi-final', opp:sfOpp}, {label:'Final', opp:otherWinner}];
+  }
+  $('btn-next').textContent = `Play ${s.koOpps[0].label} ▸`;
+}
+
+// ---------- timeout call ----------
+function toName(i){ return G.team.xi[i] ? G.team.xi[i].name : 'your man'; }
+function toFinisher(){
+  let best=-1;
+  G.team.xi.forEach((p,i)=>{ if (p.bat.includes('fin') && (best===-1||p.rating>G.team.xi[best].rating)) best=i; });
+  return best>=0 ? best : G.team.order[6];
+}
+function toAnchor(){
+  let best=-1;
+  G.team.xi.forEach((p,i)=>{ if (p.bat.includes('anc') && (best===-1||p.rating>G.team.xi[best].rating)) best=i; });
+  return best>=0 ? best : G.team.order[3];
+}
+function toStrikeBowler(){
+  let best=-1;
+  G.team.bowlers.forEach(b=>{ if (best===-1||G.team.xi[b.i].rating>G.team.xi[best].rating) best=b.i; });
+  return best;
+}
+function toDeathBowler(){
+  const d = G.team.bowlers.find(b=>G.team.assign[b.i]==='death');
+  return d ? d.i : toStrikeBowler();
+}
+function toSpinner(){
+  const sp = G.team.bowlers.find(b=>['S','L'].includes(b.spec[0]));
+  return sp ? sp.i : toDeathBowler();
+}
+function buildTimeoutScenario(m){
+  const behind = m.yourScore < m.oppScore;
+  const gap = Math.max(2, Math.abs(m.yourScore - m.oppScore) + 3 + Math.floor(Math.random()*5));
+  if (behind){
+    const fin = toName(toFinisher()), anc = toName(toAnchor());
+    const scenarios = [
+      { sit:`You're batting, chasing. ${gap} needed off the last four overs and a wicket just fell. Who walks out?`,
+        atk:{h:`Send ${fin} now`, d:`Your finisher, four overs early. Fireworks or a collapse.`},
+        def:{h:`${anc} steadies it`, d:`Keep the chase calm, take it deep, trust the last over.`} },
+      { sit:`You're batting, chasing ${gap} off 24 balls. The dressing room wants a promotion.`,
+        atk:{h:`Promote ${fin} up the order`, d:`Swing from ball one. High risk, match-winning ceiling.`},
+        def:{h:`Hold the batting order`, d:`${anc} milks the gaps, keep wickets for the last over.`} }
+    ];
+    return scenarios[Math.floor(Math.random()*scenarios.length)];
+  } else {
+    const strike = toName(toStrikeBowler()), death = toName(toDeathBowler()), spin = toName(toSpinner());
+    const scenarios = [
+      { sit:`You're bowling, defending. They need ${gap} off the last four — their set batter is teeing off. Who takes the next over?`,
+        atk:{h:`${strike} hunts the wicket`, d:`Attack the stumps. A breakthrough kills the chase — but he might get taken down.`},
+        def:{h:`${death} bowls it wide and full`, d:`Yorkers outside off, boundaries saved, make them take risks.`} },
+      { sit:`You're bowling, ${gap} to defend off four overs. How do you sequence the death?`,
+        atk:{h:`Double up ${strike} now`, d:`Burn your best bowler's overs back to back and break the stand.`},
+        def:{h:`${spin} into the pitch first`, d:`Squeeze an over of spin, save ${death} for the final two.`} }
+    ];
+    return scenarios[Math.floor(Math.random()*scenarios.length)];
+  }
+}
+function showTimeout(m){
+  const sc = buildTimeoutScenario(m);
+  $('timeout').style.display='';
+  $('btn-next').style.display='none';
+  $('timeout').innerHTML = `
+    <div class="to-cap">Strategic timeout · vs ${m.opp}</div>
+    <div class="to-sit">${sc.sit}</div>
+    <div class="to-opts">
+      <button class="to-opt" onclick="timeoutChoose(0)"><b>${sc.atk.h}</b><span>${sc.atk.d}</span></button>
+      <button class="to-opt" onclick="timeoutChoose(1)"><b>${sc.def.h}</b><span>${sc.def.d}</span></button>
+    </div>`;
+}
+function timeoutChoose(k){
+  if (!G.pendingRound) return;
+  const {m, rd} = G.pendingRound;
+  G.pendingRound = null;
+  const delta = k===0 ? Math.round(gauss()*8 + 3) : Math.round(gauss()*2.5 + 2);
+  m.yourScore = Math.round(Math.max(85, Math.min(245, m.yourScore + delta)));
+  m.win = m.yourScore > m.oppScore || (m.yourScore===m.oppScore && Math.random()<0.5);
+  m.comm = (k===0
+    ? (m.win ? 'The timeout gamble came off — the aggressive call broke the game open. ' : 'The aggressive timeout call backfired, and the game slipped away. ')
+    : (m.win ? 'The conservative timeout call — percentage cricket, professionally closed out. ' : 'Played the percentages from the timeout and it was not quite enough. ')) + m.comm;
+  $('timeout').style.display='none';
+  $('btn-next').style.display='';
+  completeRound(m, rd);
+}
+
+function skipToEnd(){
+  if (!G || !G.sim) return;
+  G.fast = true;
+  if (G.pendingRound) timeoutChoose(1);
+  let guard=0;
+  while (G.sim.phase!=='done' && guard++<40) nextStep();
+  nextStep();
+}
+
+// ---------- transfer window ----------
+function openWindow(){
+  G.twOut = -1;
+  $('tw-purse').textContent = `Purse ${G.purse}`;
+  $('tw-duo').innerHTML=''; $('tw-squad').style.display='none';
+  $('tw-out-list').innerHTML = G.xi.map((p,idx)=>
+    `<button class="cap-row ${G.twOut===idx?'sel':''}" onclick="twChooseOut(${idx})">
+      <div>${p.name} <span style="color:var(--dim);font-size:11px">${p.role} · ${p.src}</span></div>
+      <div class="c-badge">${G.twOut===idx?'RELEASE':''}</div>
+    </button>`).join('');
+  show('window');
+}
+function twChooseOut(idx){
+  G.twOut = idx;
+  $('tw-out-list').innerHTML = G.xi.map((p,i)=>
+    `<button class="cap-row ${G.twOut===i?'sel':''}" onclick="twChooseOut(${i})">
+      <div>${p.name} <span style="color:var(--dim);font-size:11px">${p.role} · ${p.src}</span></div>
+      <div class="c-badge">${G.twOut===i?'RELEASE':''}</div>
+    </button>`).join('');
+  twDeal();
+}
+function twEligible(squad){
+  const role = SLOTS[G.twOut].r;
+  return squad.p.map((pl,i)=>({pl,i})).filter(({pl,i})=>{
+    if (G.used.has(squad.f+squad.y+'#'+i)) return false;
+    if (!pl[1].split('/').includes(role)) return false;
+    if (pl[7] > G.purse) return false;
+    return true;
+  });
+}
+function twDeal(){
+  const valid = shuffle(G.cfg.squads().filter(s=>twEligible(s).length>0));
+  G.twDuo = valid.length>=2 ? [valid[0],valid[1]] : [valid[0]||null, valid[0]||null];
+  G.twSel = 0;
+  renderTw();
+}
+function twSelect(k){ G.twSel=k; renderTw(); }
+function renderTw(){
+  if (!G.twDuo || !G.twDuo[0]){ $('tw-duo').innerHTML=''; $('tw-squad').style.display='none'; return; }
+  const same = G.twDuo[0]===G.twDuo[1];
+  $('tw-duo').innerHTML = G.twDuo.map((s,k)=>{
+    if (!s || (same && k===1)) return '';
+    return `<button class="duo-tab ${G.twSel===k?'on':''}" onclick="twSelect(${k})" ${same?'style="grid-column:1/-1"':''}>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+        <span class="duo-f">${s.f}</span><span class="duo-y">${s.y}</span></div>
+      <div class="duo-n">${twEligible(s).length} signable for this slot</div>
+    </button>`;
+  }).join('');
+  const squad = G.twDuo[G.twSel];
+  const rows = twEligible(squad).map(({pl,i})=>
+    `<button class="p-row" onclick="twPick(${i})">
+      <div class="p-hand">${pl[6]==='L'?'LHB':'RHB'}</div>
+      <div><div class="p-name">${pl[0]}</div><div class="p-scout">${scoutLine(pl)}</div></div>
+      <div class="p-cost">${pl[7]}</div>
+    </button>`).join('');
+  $('tw-squad').style.display='';
+  $('tw-squad').innerHTML = `
+    <div class="squad-tag" style="padding-top:12px">Signing replaces ${G.xi[G.twOut].name} — no refund on the release</div>
+    <div class="players">${rows}</div>`;
+}
+function rebuildBowling(){
+  const T = G.team;
+  const oldAssign = {};
+  T.bowlers.forEach(b=>{ oldAssign[b.i]=T.assign[b.i]; });
+  T.bowlers = T.xi.map((p,i)=>({i,spec:p.bowl})).filter(b=>b.spec);
+  T.assign = {};
+  const counts = {pp:0,mid:0,death:0};
+  for (const b of T.bowlers){
+    let ph = oldAssign[b.i];
+    if (!ph){ const phs=b.spec.split(':')[1].split(','); ph=phs[0];
+      for (const p2 of phs){ if (counts[p2]<counts[ph]) ph=p2; } }
+    T.assign[b.i]=ph; counts[ph]++;
+  }
+  for (const ph of PHASES){
+    if (counts[ph]===0){
+      const donor = T.bowlers.find(b=>counts[T.assign[b.i]]>1);
+      if (donor){ counts[T.assign[donor.i]]--; T.assign[donor.i]=ph; counts[ph]++; }
+    }
+  }
+}
+function twPick(i){
+  const squad = G.twDuo[G.twSel];
+  const pl = squad.p[i];
+  if (pl[7] > G.purse) return;
+  G.purse -= pl[7];
+  G.used.add(squad.f+squad.y+'#'+i);
+  G.xi[G.twOut] = { name:pl[0], rating:pl[2], role:SLOTS[G.twOut].short, src:`${squad.f} ${squad.y}`,
+                    bat:pl[4]?pl[4].split(','):[], bowl:pl[5], hand:pl[6], cost:pl[7] };
+  rebuildBowling();
+  $('btn-next').textContent = 'Next match ▸';
+  show('sim');
+}
+function skipWindow(){
+  $('btn-next').textContent = 'Next match ▸';
+  show('sim');
+}
+
+function feedCard(m, ko){
+  const card = document.createElement('div');
+  card.className = 'mcard '+(m.win?'win':'loss');
+  card.innerHTML = matchCardHTML(m, ko);
+  $('feed').prepend(card);
+  while ($('feed').children.length>3) $('feed').removeChild($('feed').lastChild);
+}
+function matchCardHTML(m, ko){
+  if (m.kind==='vs'){
+    return `
+    <div class="mc-top"><span>${m.label}</span><span>· ${m.pitch[1]} · ${m.homeName} home</span>
+      <span class="mc-res">${m.winnerName} WINS</span></div>
+    <div class="mc-score">${m.aScore}/${m.aWk} <span>vs</span> ${m.bScore}/${m.bWk} <span>· P1 v P2</span></div>
+    <div class="mc-star">★ <b>${m.star}</b></div>
+    <div class="mc-comm">${m.comm}</div>`;
+  }
+  return `
+    <div class="mc-top"><span>${ko?m.label:'vs '+m.opp}</span><span>· ${m.pitch[1]}${m.home?' · Home':''}</span>
+      <span class="mc-res">${m.win?'WON':'LOST'}</span></div>
+    <div class="mc-score">${m.yourScore}/${m.yourWk} <span>vs</span> ${m.oppScore}/${m.oppWk} ${ko?'<span>· '+m.opp+'</span>':''}</div>
+    <div class="mc-star">★ <b>${m.star}</b></div>
+    <div class="mc-comm">${m.comm}</div>`;
+}
+
+// ---------- vs series ----------
+function initVsSeries(){
+  G.runTally={}; G.wkTally={}; G.ko=[]; G.log=[];
+  G.sim = { idx:0, aWins:0, bWins:0, phase:'league' };
+  $('sim-mode-chip').textContent = 'Vs. · Best of 5';
+  $('ltable').style.display='none'; $('timeout').style.display='none'; $('fieldmap-sim').style.display='none';
+  $('sim-eyebrow').textContent = 'The series';
+  $('feed').innerHTML='';
+  $('match-grid').innerHTML = Array.from({length:5},()=>`<div class="m-tile"></div>`).join('');
+  $('live-record').innerHTML = `0<span class="dash">–</span>0`;
+  $('btn-next').textContent = 'Play Game 1 ▸';
+  $('btn-next').style.display='';
+  $('btn-skip').style.display='';
+  show('sim');
+}
+
+function playVsMatch(g){
+  const A = G.teams[0], B = G.teams[1];
+  const homeT = g===4 ? null : (g%2===0 ? A : B);
+  const pitch = homeT ? PITCHES.find(p=>p[0]===homeT.venue) : rnd(PITCHES);
+  const aType = attackCounts(A).spin>=3?'S':(attackCounts(A).spin<=1?'P':'B');
+  const bType = attackCounts(B).spin>=3?'S':(attackCounts(B).spin<=1?'P':'B');
+  const ca = teamComposite(A, pitch, bType);
+  const cb = teamComposite(B, pitch, aType);
+  const fa = INTENT_FX[A.intent], fb = INTENT_FX[B.intent];
+  const homeEdgeA = homeT===A?1.2:0, homeEdgeB = homeT===B?1.2:0;
+  const aScore = Math.round(Math.max(85, Math.min(245, 158 + (ca.bat+homeEdgeA - cb.bowl)*1.7 + pitch[2] + fa.mean + gauss()*fa.sd)));
+  const bScore = Math.round(Math.max(85, Math.min(245, 158 + (cb.bat+homeEdgeB - ca.bowl)*1.7 + pitch[2] + fb.mean + gauss()*fb.sd)));
+  let aWin = aScore>bScore;
+  if (aScore===bScore) aWin = Math.random()<0.5;
+  const aWk = Math.max(2, Math.min(10, Math.round(10-(aScore-125)/15 + gauss())));
+  const bWk = Math.max(2, Math.min(10, Math.round(10-(bScore-125)/15 + gauss())));
+  const winT = aWin?A:B, loseT = aWin?B:A;
+  const winScore = aWin?aScore:bScore;
+  const st = starFor(winT, winScore, winScore>=150);
+  const m = {kind:'vs', label:`Game ${g+1}`, pitch, homeName: homeT?homeT.name.replace('layer ',''):'Neutral',
+             aScore, aWk, bScore, bWk, aWin, winnerName:winT.name.replace('layer ',''), star:st.str};
+  m.comm = vsCommentary(m, winT, loseT, pitch, st);
+  return m;
+}
+function vsCommentary(m, W, L, pitch, st){
+  const wA = attackCounts(W), lA = attackCounts(L);
+  const lDeath = L.bowlers.filter(b=>L.assign[b.i]==='death').some(b=>b.spec.split(':')[1].includes('death'));
+  if (pitch[0]==='TURN' && wA.spin>=2) return `${W.name} brought ${wA.spin} spinners to a turner — ${L.name} never got the middle overs moving.`;
+  if (pitch[0]==='GREEN' && wA.pace>=3) return `${W.name}'s pace battery owned the green top from ball one.`;
+  if (!lDeath) return `${L.name} had no death specialist — the last four overs decided it.`;
+  if (L.intent==='agg' && (m.aWin? m.bWk:m.aWk)>=8) return `${L.name}'s aggressive blueprint collapsed under scoreboard pressure.`;
+  return `<b>${st.p.name}</b> was the difference — ${W.name} batted around the innings of the night.`;
+}
+
+function nextVsStep(){
+  const s = G.sim;
+  if (s.phase==='done') return showVsResult();
+  const m = playVsMatch(s.idx);
+  m.aWin ? s.aWins++ : s.bWins++;
+  const tile = $('match-grid').children[s.idx];
+  tile.classList.add(m.aWin?'w':'l'); tile.textContent = m.aWin?'P1':'P2';
+  $('live-record').innerHTML = `${s.aWins}<span class="dash">–</span>${s.bWins}`;
+  G.log.push(m); feedCard(m);
+  s.idx++;
+  if (s.aWins===3 || s.bWins===3 || s.idx>=5){
+    s.phase='done';
+    $('btn-next').textContent = 'See the result ▸';
+    $('btn-skip').style.display='none';
+  } else {
+    $('btn-next').textContent = `Play Game ${s.idx+1} ▸`;
+  }
+}
+// route the shared button
+const _origNext = nextStep;
+nextStep = function(){ if (G && G.vs) return (G.sim && G.sim.phase==='done') ? showVsResult() : nextVsStep(); return _origNext(); };
+
+// ---------- results ----------
+function verdictFor(r, cost){
+  if (r>=88 && cost<=8) return ['Steal','v-steal'];
+  if (r>=95) return ['GOAT','v-goat'];
+  if (r>=90) return ['Elite','v-elite'];
+  if (r>=84) return ['Solid','v-solid'];
+  if (cost>=12 && r<80) return ['Overpaid','v-trap'];
+  return ['Trap','v-trap'];
+}
+function iqOf(xi){
+  const avg = xi.reduce((s,p)=>s+p.rating,0)/11;
+  const elite = xi.filter(p=>p.rating>=90).length;
+  const traps = xi.filter(p=>p.rating<84).length;
+  return Math.min(99, Math.round(avg + elite*0.8 - traps*0.5));
+}
+function gradeRows(T){
+  return T.xi.map((p,idx)=>{
+    const [vLabel,vClass] = verdictFor(p.rating, p.cost);
+    return `<div class="g-row">
+      <div class="g-role">${p.role}</div><div class="g-nm">${p.name}${T.captain===idx?' ©':''}</div>
+      <div class="g-src">${p.src}</div>
+      <div class="g-verdict ${vClass}">${vLabel}</div>
+      <div class="g-cost">₵${p.cost}</div>
+      <div class="g-rt">${p.rating}</div>
+    </div>`;
+  }).join('');
+}
+function renderLog(){
+  $('log-cards').innerHTML = G.log.map(m=>{
+    const winish = m.kind==='vs' ? m.aWin : m.win;
+    return `<div class="mcard ${winish?'win':'loss'}">${matchCardHTML(m, m.kind!=='vs' && m.label && !m.label.startsWith('Match'))}</div>`;
+  }).join('');
+  $('log-cards').classList.remove('open');
+  $('btn-log').textContent = 'Show full season log';
+}
+function toggleLog(){
+  const el = $('log-cards');
+  el.classList.toggle('open');
+  $('btn-log').textContent = el.classList.contains('open') ? 'Hide season log' : 'Show full season log';
+}
+
+function showResult(){
+  const s = G.sim;
+  const {w,l} = s; const trophy = s.trophy;
+  const cfg = G.cfg;
+  const koWins = G.ko.filter(k=>k.win).length;
+  const koLosses = G.ko.filter(k=>!k.win).length;
+  const perfect = l===0 && koLosses===0 && trophy;
+  const unbeatenLeague = l===0;
+  const D = DIFFS[G.diff];
+
+  $('res-mode-chip').textContent = `${cfg.name} · ${D.label}`;
+  $('final-line').innerHTML = `${w+koWins}<span class="dash">–</span>${l+koLosses}`;
+
+  let emoji, title, sub, gold=false;
+  if (perfect){
+    emoji='👑'; title=`Perfect. ${cfg.target}.`; gold=true;
+    sub = (G.diff==='impossible' ? 'On Impossible. ' : '') + (G.mode==='ipl'
+      ? 'An unbeaten league season and the trophy. No real side has ever done this. Yours just did.'
+      : 'Every group game, the semi, the final. An unbeaten World Cup — 2007 Australia territory.');
+  } else if (trophy){
+    emoji='🏆'; title='Champions'; gold=true;
+    sub = unbeatenLeague ? 'Unbeaten until it mattered — and it held.' : `Dropped ${l+koLosses} along the way, but the trophy doesn't ask.`;
+  } else if (G.ko.length){
+    emoji='💔'; title=`Fell at the ${G.ko[G.ko.length-1].label}`;
+    sub = unbeatenLeague ? `Unbeaten through the ${G.mode==='ipl'?'league':'groups'}, beaten when it counted. India 2023 knows the feeling.` : 'A deep run, not a title. Check the draft grade below — the holes are in there.';
+  } else {
+    emoji='📉'; title='Missed the cut';
+    sub = `${w} wins wasn't enough. Read your draft grade — somewhere in there is a season you misjudged.`;
+  }
+  $('verdict-emoji').textContent=emoji;
+  $('verdict-title').textContent=title;
+  $('verdict-title').classList.toggle('gold',gold);
+  $('verdict-sub').textContent=sub;
+
+  const topRun = Object.entries(G.runTally).sort((a,b)=>b[1]-a[1])[0] || ['—',0];
+  const topWk  = Object.entries(G.wkTally).sort((a,b)=>b[1]-a[1])[0] || ['—',0];
+  G.awards = {topRun, topWk};
+  $('awards').innerHTML = `
+    <div class="award"><div class="a-cap">Orange cap</div><div class="a-nm">${topRun[0]}</div>
+      <div class="a-st">${topRun[1]}</div><div class="a-sub">season runs</div></div>
+    <div class="award"><div class="a-cap">Purple cap</div><div class="a-nm">${topWk[0]}</div>
+      <div class="a-st">${topWk[1]}</div><div class="a-sub">season wickets</div></div>`;
+
+  G.iq = iqOf(G.team.xi);
+  $('grade-card').innerHTML = `<h3>Draft grade — ratings revealed <span class="iq">IQ ${G.iq}</span></h3>${gradeRows(G.team)}`;
+  renderFieldMap('fieldmap-res', G.team.xi, {captain:G.team.captain, vc:G.team.vc, tint:true});
+  const posSuffix = p => p===1?'st':p===2?'nd':p===3?'rd':'th';
+  $('table-pos-line').textContent = G.sim.myPos
+    ? `Finished ${G.sim.myPos}${posSuffix(G.sim.myPos)} in the ${G.cfg.name} table · ${G.standing['You'].Pts} pts`
+    : '';
+  $('lb-submit').style.display='flex';
+  $('lb-msg').textContent='';
+  try { const n = localStorage.getItem('cricket_name'); if (n) $('lb-name').value = n; } catch(e){}
+  renderLog();
+  show('result');
+}
+
+function showVsResult(){
+  const s = G.sim;
+  const A = G.teams[0], B = G.teams[1];
+  const winner = s.aWins>s.bWins ? A : B;
+  const scoreStr = s.aWins>s.bWins ? `${s.aWins}–${s.bWins}` : `${s.bWins}–${s.aWins}`;
+  $('res-mode-chip').textContent = 'Vs. · Best of 5';
+  $('verdict-emoji').textContent = '⚔️';
+  $('verdict-title').textContent = `${winner.name} takes it`;
+  $('verdict-title').classList.add('gold');
+  $('final-line').innerHTML = `${s.aWins}<span class="dash">–</span>${s.bWins}`;
+  const sweep = (s.aWins===3&&s.bWins===0)||(s.bWins===3&&s.aWins===0);
+  $('verdict-sub').textContent = sweep
+    ? `A clean sweep. ${winner.name} drafted better, planned better, and it wasn't close.`
+    : `Series to ${winner.name}, ${scoreStr}. Scroll down — the draft grades settle every argument.`;
+  const iqA = iqOf(A.xi), iqB = iqOf(B.xi);
+  $('awards').innerHTML = `
+    <div class="award"><div class="a-cap">Player 1</div><div class="a-nm">Draft IQ</div>
+      <div class="a-st">${iqA}</div><div class="a-sub">${s.aWins} game${s.aWins===1?'':'s'} won</div></div>
+    <div class="award"><div class="a-cap">Player 2</div><div class="a-nm">Draft IQ</div>
+      <div class="a-st">${iqB}</div><div class="a-sub">${s.bWins} game${s.bWins===1?'':'s'} won</div></div>`;
+  G.iq = Math.max(iqA,iqB);
+  $('table-pos-line').textContent='';
+  $('lb-submit').style.display='none'; $('lb-msg').textContent='';
+  $('grade-card').innerHTML =
+    `<h3>Player 1 — ratings revealed <span class="iq">IQ ${iqA}</span></h3>${gradeRows(A)}` +
+    `<h3 style="border-top:1px solid var(--line)">Player 2 — ratings revealed <span class="iq">IQ ${iqB}</span></h3>${gradeRows(B)}`;
+  renderLog();
+  show('result');
+}
+
+// ---------- share ----------
+function shareResult(){
+  let txt;
+  const D = DIFFS[G.diff];
+  if (G.vs){
+    const s = G.sim;
+    const A=G.teams[0], B=G.teams[1];
+    const winner = s.aWins>s.bWins?A:B;
+    txt = `Vs. blind draft ⚔️ ${winner.name} wins the series ${s.aWins}–${s.bWins}\n`+
+          `P1 Draft IQ ${iqOf(A.xi)} · P2 Draft IQ ${iqOf(B.xi)}\n\nDraft blind. Settle it in five.`;
+  } else {
+    const s = G.sim;
+    const koWins = G.ko.filter(k=>k.win).length;
+    const koLosses = G.ko.filter(k=>!k.win).length;
+    const perfect = s.l===0 && koLosses===0 && s.trophy;
+    const line1 = `${G.cfg.name} blind draft ${D.emoji} ${D.label} — ${s.w+koWins}–${s.l+koLosses}${s.trophy?' 🏆':''}${perfect?' 👑 PERFECT SEASON':''} · Draft IQ ${G.iq}`;
+    const line2 = `🟠 ${G.awards.topRun[0]} ${G.awards.topRun[1]} runs · 🟣 ${G.awards.topWk[0]} ${G.awards.topWk[1]} wkts`;
+    const xi = G.team.xi.map((p,i)=>`${p.role} ${p.name}${G.team.captain===i?' ©':G.team.vc===i?' (vc)':''} (${p.src}) — ${p.rating}`).join('\n');
+    txt = `${line1}\n${line2}\n\nMy XI:\n${xi}\n\nDraft blind. Can you go ${G.cfg.target}?`;
+  }
+  const done = ()=>{ const b=$('btn-share'); b.textContent='Copied — paste it in the group chat'; setTimeout(()=>b.textContent='Copy result',2200); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));
+  } else fallbackCopy(txt,done);
+}
+// ---------- mixed-entrant league engine (2v2 + rooms) ----------
+function teamAttackType(T){
+  let p=0, sp=0;
+  T.xi.forEach(x=>{ if (x.bowl){ (x.bowl[0]==='P'?p++:sp++); } });
+  return p>sp+1 ? 'P' : (sp>p+1 ? 'S' : 'B');
+}
+function entrantEff(e, pitch, oppType, diffO){
+  if (e.ai) return {bat:e.ai[1]+diffO, bowl:e.ai[2]+diffO};
+  const c = teamComposite(e.team, pitch, oppType);
+  return {bat:c.bat, bowl:c.bowl};
+}
+function entrantType(e){ return e.ai ? e.ai[3] : teamAttackType(e.team); }
+function entrantPitch(e){ return e.ai ? OPP_PITCH[e.ai[3]] : e.team.venue; }
+function playMixedMatch(h, a, diffO){
+  const pitch = entrantPitch(h);
+  const H = entrantEff(h, pitch, entrantType(a), diffO);
+  const A = entrantEff(a, pitch, entrantType(h), diffO);
+  let hs = 158 + (H.bat - A.bowl)*1.7 + 2.2 + gauss()*15;
+  let as = 158 + (A.bat - H.bowl)*1.7 + gauss()*15;
+  hs = Math.round(Math.max(85, Math.min(245, hs)));
+  as = Math.round(Math.max(85, Math.min(245, as)));
+  if (hs===as){ if (Math.random()<0.5) hs++; else as++; }
+  return {hs, as, hWin: hs>as};
+}
+function buildRR(n, dbl){
+  const idx=[...Array(n).keys()], rounds=[];
+  for (let r=0;r<n-1;r++){
+    const pairs=[];
+    for (let k=0;k<n/2;k++){
+      const a=idx[k], b=idx[n-1-k];
+      pairs.push(r%2===0?[a,b]:[b,a]);
+    }
+    rounds.push(pairs);
+    idx.splice(1,0,idx.pop());
+  }
+  return dbl ? rounds.concat(rounds.map(rd=>rd.map(([a,b])=>[b,a]))) : rounds;
+}
+function runMixedLeague(entrants, mode, diffO, dbl){
+  const st={};
+  entrants.forEach(e=>{ st[e.name]={P:0,W:0,L:0,Pts:0,diff:0,user:!e.ai,owner:e.owner||null}; });
+  for (const rd of buildRR(entrants.length, dbl)){
+    for (const [hi,ai] of rd){
+      const m = playMixedMatch(entrants[hi], entrants[ai], diffO);
+      const margin = Math.max(1, Math.abs(m.hs-m.as));
+      recordResult(st, entrants[hi].name, m.hWin, margin);
+      recordResult(st, entrants[ai].name, !m.hWin, margin);
+    }
+  }
+  const table = Object.entries(st).map(([name,t])=>({name,...t})).sort((x,y)=>y.Pts-x.Pts||y.diff-x.diff);
+  const byName={}; entrants.forEach(e=>{ byName[e.name]=e; });
+  const seed = i => byName[table[i-1].name];
+  const bracket=[];
+  const play = (label,h,a)=>{
+    const m=playMixedMatch(h,a,diffO);
+    bracket.push({label, h:h.name, a:a.name, hs:m.hs, as:m.as, winner:m.hWin?h.name:a.name});
+    return m.hWin?{w:h,l:a}:{w:a,l:h};
+  };
+  let champ;
+  if (mode==='ipl'){
+    const q1 = play('Qualifier 1', seed(1), seed(2));
+    const el = play('Eliminator', seed(3), seed(4));
+    const q2 = play('Qualifier 2', q1.l, el.w);
+    champ = play('Final', q1.w, q2.w).w;
+  } else {
+    const s1 = play('Semi-final 1', seed(1), seed(4));
+    const s2 = play('Semi-final 2', seed(2), seed(3));
+    champ = play('Final', s1.w, s2.w).w;
+  }
+  return {table, bracket, champion:{name:champ.name, user:!champ.ai, owner:champ.owner||null}};
+}
+function renderLeagueResult(res, gradesHTML){
+  $('league-table').style.display = 'block';
+  $('champ-owner').textContent = res.champion.name;
+  $('champ-team').textContent = res.champion.user
+    ? (res.champion.owner && res.champion.owner!==res.champion.name ? `Managed by ${res.champion.owner}` : 'A human lifts the trophy.')
+    : 'An AI side takes it. Brutal.';
+  $('league-table').innerHTML = `<h4>Final table · top 4 qualified</h4>` + res.table.map((t,i)=>
+    `<div class="lt-row ${t.user?'me':''} ${i===3?'cut':''}">
+      <div class="lt-pos">${i+1}</div>
+      <div class="lt-team">${String(t.name).replace(/[<>&]/g,'')}${t.owner&&t.owner!==t.name?`<span class="owner-tag ${t.owner==='Player 2'?'alt':''}">${t.owner==='Player 1'?'P1':t.owner==='Player 2'?'P2':''}</span>`:''}</div>
+      <div class="lt-num">${t.W}–${t.L}</div>
+      <div class="lt-num">${t.diff>=0?'+':''}${(t.diff/Math.max(t.P,1)/30).toFixed(2)}</div>
+      <div class="lt-pts">${t.Pts}</div>
+    </div>`).join('');
+  $('league-bracket').innerHTML = `<h4>Playoffs</h4>` + res.bracket.map(b=>
+    `<div class="bk-row"><div class="bk-label">${b.label}</div>
+      <div class="bk-match">${b.winner===b.h?'<b>'+b.h+'</b>':b.h} v ${b.winner===b.a?'<b>'+b.a+'</b>':b.a}</div>
+      <div class="bk-score">${b.hs}–${b.as}</div></div>`).join('');
+  $('league-grades').innerHTML = gradesHTML || '';
+  show('league-result');
+}
+
+// ---------- local 2v2 league ----------
+const LG_LABELS = [['Player 1','A'],['Player 1','B'],['Player 2','A'],['Player 2','B']];
+function startLeague2v2(){
+  G = { mode:'ipl', cfg:MODES.ipl, vs:false, lg:{idx:0, teams:[]}, diff:selectedDiff, log:[] };
+  beginLgDraft();
+}
+function beginLgDraft(){
+  const [pl, tm] = LG_LABELS[G.lg.idx];
+  initDraftCtx();
+  $('pill-overseas').style.display='';
+  $('draft-logo').innerHTML = `${pl==='Player 1'?'P1':'P2'} <em>· ${tm}</em>`;
+  show('draft'); dealSquads();
+}
+function lgTeamLocked(){
+  const [pl, tm] = LG_LABELS[G.lg.idx];
+  const short = pl==='Player 1'?'P1':'P2';
+  const team = snapshotTeam(`${short} ${tm}`);
+  G.lg.teams.push({name:`${short} · Team ${tm}`, owner:pl, team, iq:iqOf(team.xi)});
+  G.lg.idx++;
+  if (G.lg.idx < 4){
+    const [npl, ntm] = LG_LABELS[G.lg.idx];
+    $('handoff-title').textContent = `${short} — Team ${tm} locked`;
+    $('handoff-sub').textContent = npl===pl
+      ? `${npl}, straight into your second draft. Same universe, no repeat picks across your two squads? Wrong — each draft is fresh. Build a different beast.`
+      : `Hand the phone to ${npl}. Two drafts each — no peeking at what came before.`;
+    $('handoff-btn').textContent = `${npl==='Player 1'?'P1':'P2'} — draft Team ${ntm}`;
+    show('handoff');
+  } else {
+    const rivals = MODES.ipl.rivals();
+    const entrants = G.lg.teams.map(t=>({name:t.name, owner:t.owner, team:t.team}))
+      .concat(rivals.slice(0,4).map(r=>({name:r[0], ai:r})));
+    const res = runMixedLeague(entrants, 'ipl', DIFFS[G.diff].o, true);
+    const grades = '<h3>Drafts revealed</h3>' + G.lg.teams.map(t=>
+      `<div class="lb-row"><div><div class="lb-nm">${t.name}</div>
+        <div class="lb-meta">${t.team.xi.slice(0,3).map(p=>p.name).join(' · ')} + ${t.team.xi.length-3} more</div></div>
+        <div class="lb-rec">IQ ${t.iq}</div></div>`).join('');
+    renderLeagueResult(res, grades);
+  }
+}
+
+// ---------- online rooms ----------
+const ROOM_CAP = {ipl:14, wc:10};
+let roomMode='ipl', roomKind='league', roomPoll=null;
+function openRooms(){
+  renderRoomKindGrid(); renderRoomModeGrid(); $('room-msg').textContent='';
+  try{ const n=localStorage.getItem('cricket_name'); if(n){ $('room-host-name').value=n; $('room-join-name').value=n; } }catch(e){}
+  show('rooms');
+}
+function renderRoomKindGrid(){
+  $('room-kind-grid').innerHTML = [['league','Full league','Everyone in one table, playoffs decide it'],['series','Head-to-head series','Two managers, best of five']]
+    .map(([k,nm,d])=>`<button class="opt-card ${roomKind===k?'on':''}" onclick="roomKind='${k}';renderRoomKindGrid();renderRoomModeGrid()">
+      <div class="opt-nm">${nm}</div><div class="opt-sub">${d}</div></button>`).join('');
+}
+function renderRoomModeGrid(){
+  const descs = roomKind==='series'
+    ? [['ipl','IPL pool','2 managers · best of 5'],['wc','World Cup pool','2 managers · best of 5']]
+    : [['ipl','IPL','Up to 14 managers · 13 games each'],['wc','World Cup','Up to 10 managers · 9 games each']];
+  $('room-mode-grid').innerHTML = descs
+    .map(([k,nm,d])=>`<button class="opt-card ${roomMode===k?'on':''}" onclick="roomMode='${k}';renderRoomModeGrid()">
+      <div class="opt-nm">${nm}</div><div class="opt-sub">${d}</div></button>`).join('');
+}
+function genCode(){ const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789'; let c=''; for(let i=0;i<6;i++) c+=A[Math.floor(Math.random()*A.length)]; return c; }
+async function createRoom(){
+  const name = ($('room-host-name').value||'').trim().slice(0,24);
+  if (!name){ $('room-msg').textContent='Name first.'; return; }
+  try{ localStorage.setItem('cricket_name',name); }catch(e){}
+  $('room-msg').textContent='Creating…';
+  for (let t=0;t<3;t++){
+    const code = genCode();
+    try{
+      const r = await fetch(SB_URL+'/rest/v1/cricket_rooms', {method:'POST', headers:SB_HEADERS,
+        body:JSON.stringify({code, mode:roomMode, kind:roomKind, difficulty:selectedDiff, host_name:name,
+          capacity: roomKind==='series' ? 2 : ROOM_CAP[roomMode]})});
+      if (r.status===409) continue;
+      if (!r.ok) throw 0;
+      return startRoomDraft({code, mode:roomMode, kind:roomKind, difficulty:selectedDiff, host:true, name});
+    }catch(e){ break; }
+  }
+  $('room-msg').textContent='Could not create the room — check your connection.';
+}
+async function joinRoom(){
+  const code = ($('room-join-code').value||'').trim().toUpperCase();
+  const name = ($('room-join-name').value||'').trim().slice(0,24);
+  if (code.length!==6 || !name){ $('room-msg').textContent='A six-character code and a name, both.'; return; }
+  try{ localStorage.setItem('cricket_name',name); }catch(e){}
+  $('room-msg').textContent='Checking…';
+  try{
+    const r = await fetch(`${SB_URL}/rest/v1/cricket_rooms?code=eq.${code}&select=*`, {headers:SB_HEADERS});
+    const rooms = await r.json();
+    if (!rooms.length){ $('room-msg').textContent='No room with that code.'; return; }
+    const room = rooms[0];
+    if (room.status!=='drafting'){ $('room-msg').textContent='That season has already been run.'; return; }
+    const tr = await fetch(`${SB_URL}/rest/v1/cricket_room_teams?room_code=eq.${code}&select=player_name`, {headers:SB_HEADERS});
+    const teams = await tr.json();
+    if (teams.length >= room.capacity){ $('room-msg').textContent='Room is full.'; return; }
+    if (teams.some(t=>t.player_name===name)){ $('room-msg').textContent='That name is taken in this room.'; return; }
+    startRoomDraft({code, mode:room.mode, kind:room.kind||'league', difficulty:room.difficulty, host:false, name});
+  }catch(e){ $('room-msg').textContent='Connection failed.'; }
+}
+function startRoomDraft(room){
+  selectedDiff = room.difficulty;
+  G = { mode:room.mode, cfg:MODES[room.mode], vs:false, room, diff:room.difficulty, log:[] };
+  initDraftCtx();
+  $('pill-overseas').style.display = room.mode==='ipl' ? '' : 'none';
+  $('draft-logo').innerHTML = G.cfg.target.replace('–','<em>–</em>');
+  show('draft'); dealSquads();
+}
+function serializeTeam(){
+  const T = G.team;
+  return { xi:T.xi.map(p=>({n:p.name,r:p.rating,role:p.role,src:p.src,bat:p.bat,bowl:p.bowl,hand:p.hand,cost:p.cost})),
+           order:T.order, assign:T.assign, captain:T.captain, vc:T.vc, venue:T.venue, intent:T.intent, iq:iqOf(T.xi) };
+}
+function deserializeTeam(d){
+  const xi = d.xi.map(p=>({name:p.n,rating:p.r,role:p.role,src:p.src,bat:p.bat||[],bowl:p.bowl,hand:p.hand,cost:p.cost}));
+  return { xi, order:d.order, bowlers:xi.map((p,i)=>({i,spec:p.bowl})).filter(b=>b.spec),
+           assign:d.assign, captain:d.captain, vc:d.vc, venue:d.venue, intent:d.intent };
+}
+async function roomTeamLocked(){
+  G.team = snapshotTeam(G.room.name);
+  $('tac-error').textContent='Locking your team in…';
+  try{
+    const r = await fetch(SB_URL+'/rest/v1/cricket_room_teams', {method:'POST', headers:SB_HEADERS,
+      body:JSON.stringify({room_code:G.room.code, player_name:G.room.name, team:serializeTeam()})});
+    if (!r.ok) throw 0;
+    $('tac-error').textContent='';
+    openLobby();
+  }catch(e){
+    $('tac-error').textContent='Could not lock your team in — check the connection and confirm again.';
+  }
+}
+function openLobby(){
+  $('lobby-code').textContent = G.room.code;
+  $('lobby-mode').textContent = (G.room.kind==='series'?'Series · ':'')+(G.room.mode==='ipl'?'IPL':'World Cup')+' room · '+DIFFS[G.room.difficulty].label;
+  $('lobby-list').innerHTML=''; $('lobby-msg').textContent='';
+  $('lobby-start').style.display='none'; $('lobby-start').disabled=false;
+  show('lobby');
+  refreshLobby();
+  if (roomPoll) clearInterval(roomPoll);
+  roomPoll = setInterval(refreshLobby, 5000);
+}
+function leaveLobby(){ quitToHome(); }
+async function refreshLobby(){
+  if (!G || !G.room) return;
+  try{
+    const rr = await fetch(`${SB_URL}/rest/v1/cricket_rooms?code=eq.${G.room.code}&select=status,results,capacity`, {headers:SB_HEADERS});
+    const rooms = await rr.json();
+    if (!rooms.length) return;
+    const room = rooms[0];
+    if (room.status==='finished' && room.results){
+      if (roomPoll){ clearInterval(roomPoll); roomPoll=null; }
+      return renderRoomResult(room.results);
+    }
+    const tr = await fetch(`${SB_URL}/rest/v1/cricket_room_teams?room_code=eq.${G.room.code}&select=player_name&order=created_at.asc`, {headers:SB_HEADERS});
+    const teams = await tr.json();
+    $('lobby-list').innerHTML = teams.map(t=>
+      `<div class="lobby-row"><div class="lr-dot"></div>${String(t.player_name).replace(/[<>&]/g,'')}${t.player_name===G.room.name?' — you':''}</div>`).join('');
+    $('lobby-msg').textContent = `${teams.length} of ${room.capacity} drafted`;
+    if (G.room.host){
+      const ready = G.room.kind==='series' ? teams.length===2 : teams.length>=2;
+      $('lobby-start').style.display = ready ? '' : 'none';
+      $('lobby-start').textContent = G.room.kind==='series' ? 'Run the series' : `Run the season (${teams.length} managers)`;
+    } else {
+      $('lobby-hint').textContent = 'Locked in. The host runs the season when the room is ready.';
+    }
+  }catch(e){ $('lobby-msg').textContent='Connection wobbled — retrying…'; }
+}
+async function hostStart(){
+  try{
+    $('lobby-start').disabled = true; $('lobby-msg').textContent='Simulating the season…';
+    const tr = await fetch(`${SB_URL}/rest/v1/cricket_room_teams?room_code=eq.${G.room.code}&select=player_name,team&order=created_at.asc`, {headers:SB_HEADERS});
+    const teams = await tr.json();
+    if (teams.length<2) throw 0;
+    const mode = G.room.mode;
+    const users = teams.map(t=>({name:t.player_name, team:deserializeTeam(t.team), iq:t.team.iq||0}));
+    if (G.room.kind==='series'){
+      const A = {name:users[0].name, owner:users[0].name, team:users[0].team};
+      const B = {name:users[1].name, owner:users[1].name, team:users[1].team};
+      const games=[]; const score={[A.name]:0,[B.name]:0};
+      for (let g=0; g<5 && score[A.name]<3 && score[B.name]<3; g++){
+        const [h,a] = g%2===0 ? [A,B] : [B,A];
+        const m = playMixedMatch(h, a, 0);
+        const winner = m.hWin ? h.name : a.name;
+        score[winner]++;
+        games.push({label:'Game '+(g+1), h:h.name, a:a.name, hs:m.hs, as:m.as, winner});
+      }
+      const winName = score[A.name]>score[B.name] ? A.name : B.name;
+      const payload = { kind:'series', games, score:[score[A.name],score[B.name]], names:[A.name,B.name],
+        champion:{name:winName, user:true, owner:winName},
+        grades:users.map(u=>({player:u.name, iq:u.iq, xi:u.team.xi.map(p=>({n:p.name,r:p.rating,c:p.cost}))})) };
+      const pr2 = await fetch(`${SB_URL}/rest/v1/cricket_rooms?code=eq.${G.room.code}`, {method:'PATCH', headers:SB_HEADERS,
+        body:JSON.stringify({results:payload, status:'finished'})});
+      if (!pr2.ok) throw 0;
+      return renderRoomResult(payload);
+    }
+    const pool = mode==='ipl' ? IPL_RIVALS : WC_RIVALS;
+    const cap = ROOM_CAP[mode];
+    const fillN = Math.max(0, Math.min(cap - users.length, pool.length));
+    let entrants = users.map(u=>({name:u.name, owner:u.name, team:u.team}))
+      .concat(pool.slice(0,fillN).map(r=>({name:r[0], ai:r})));
+    if (entrants.length%2===1) entrants = entrants.slice(0,-1);
+    const res = runMixedLeague(entrants, mode, DIFFS[G.room.difficulty].o, false);
+    const payload = { table:res.table, bracket:res.bracket, champion:res.champion,
+      grades:users.map(u=>({player:u.name, iq:u.iq, xi:u.team.xi.map(p=>({n:p.name,r:p.rating,c:p.cost}))})) };
+    const pr = await fetch(`${SB_URL}/rest/v1/cricket_rooms?code=eq.${G.room.code}`, {method:'PATCH', headers:SB_HEADERS,
+      body:JSON.stringify({results:payload, status:'finished'})});
+    if (!pr.ok) throw 0;
+    renderRoomResult(payload);
+  }catch(e){
+    $('lobby-start').disabled = false;
+    $('lobby-msg').textContent='Could not run the season — try again.';
+  }
+}
+function renderRoomResult(res){
+  if (roomPoll){ clearInterval(roomPoll); roomPoll=null; }
+  if (res.kind==='series') return renderSeriesRoomResult(res);
+  const grades = res.grades && res.grades.length
+    ? '<h3>Managers — drafts revealed</h3>' + res.grades.map(g=>
+      `<div class="lb-row"><div><div class="lb-nm">${String(g.player).replace(/[<>&]/g,'')}</div>
+        <div class="lb-meta">${g.xi.slice(0,3).map(p=>p.n).join(' · ')} + ${Math.max(0,g.xi.length-3)} more</div></div>
+        <div class="lb-rec">IQ ${g.iq}</div></div>`).join('')
+    : '';
+  renderLeagueResult(res, grades);
+}
+
+function renderSeriesRoomResult(res){
+  $('champ-owner').textContent = res.champion.name;
+  $('champ-team').textContent = `Takes the series ${Math.max(...res.score)}–${Math.min(...res.score)}`;
+  $('league-table').innerHTML = '';
+  $('league-table').style.display = 'none';
+  $('league-bracket').innerHTML = `<h4>The series · ${res.names[0]} v ${res.names[1]}</h4>` + res.games.map(b=>
+    `<div class="bk-row"><div class="bk-label">${b.label}</div>
+      <div class="bk-match">${b.winner===b.h?'<b>'+b.h+'</b>':b.h} v ${b.winner===b.a?'<b>'+b.a+'</b>':b.a}</div>
+      <div class="bk-score">${b.hs}–${b.as}</div></div>`).join('');
+  $('league-grades').innerHTML = '<h3>Drafts revealed</h3>' + res.grades.map(g=>
+    `<div class="lb-row"><div><div class="lb-nm">${String(g.player).replace(/[<>&]/g,'')}</div>
+      <div class="lb-meta">${g.xi.slice(0,3).map(p=>p.n).join(' · ')} + ${Math.max(0,g.xi.length-3)} more</div></div>
+      <div class="lb-rec">IQ ${g.iq}</div></div>`).join('');
+  show('league-result');
+}
+
+// ---------- global leaderboard (Supabase) ----------
+const SB_URL = 'https://yxpcmmsfrvxbgdjzuspr.supabase.co';
+const SB_KEY = 'sb_publishable_6IwqY5nVvdjA30jsAUT1UA_7PlUoaH6';
+const SB_HEADERS = {'apikey':SB_KEY, 'Authorization':'Bearer '+SB_KEY, 'Content-Type':'application/json'};
+let lbPosted = false, lbMode = 'ipl', lbDiff = 'medium';
+
+async function submitResult(){
+  if (lbPosted){ $('lb-msg').textContent='Already posted this season.'; return; }
+  const name = ($('lb-name').value||'').trim().slice(0,24);
+  if (!name){ $('lb-msg').textContent='Give the scorers a name first.'; return; }
+  try { localStorage.setItem('cricket_name', name); } catch(e){}
+  const s = G.sim;
+  const koWins = G.ko.filter(k=>k.win).length;
+  const koLosses = G.ko.filter(k=>!k.win).length;
+  const body = {
+    player_name:name, mode:G.mode, difficulty:G.diff,
+    wins:s.w+koWins, losses:s.l+koLosses,
+    trophy:!!s.trophy, perfect:(s.l===0&&koLosses===0&&!!s.trophy),
+    iq:G.iq, table_pos:s.myPos||null,
+    top_scorer:`${G.awards.topRun[0]} ${G.awards.topRun[1]}`,
+    top_wickets:`${G.awards.topWk[0]} ${G.awards.topWk[1]}`,
+    xi:G.team.xi.map(p=>({n:p.name,s:p.src,r:p.rating,c:p.cost}))
+  };
+  $('lb-btn').disabled = true; $('lb-msg').textContent='Posting…';
+  try {
+    const res = await fetch(SB_URL+'/rest/v1/cricket_results', {method:'POST', headers:SB_HEADERS, body:JSON.stringify(body)});
+    if (!res.ok) throw new Error(res.status);
+    lbPosted = true;
+    $('lb-msg').textContent='On the board. See where you stand from the home screen.';
+  } catch(e){
+    $('lb-btn').disabled = false;
+    $('lb-msg').textContent='Could not reach the scorers — check your connection and try again.';
+  }
+}
+
+function openBoard(){
+  show('board');
+  renderBoardFilters();
+  loadBoard();
+}
+function renderBoardFilters(){
+  $('lb-filters').innerHTML =
+    ['ipl','wc'].map(m=>`<button class="diff-chip ${lbMode===m?'on':''}" onclick="lbMode='${m}';renderBoardFilters();loadBoard()">${m==='ipl'?'IPL':'World Cup'}</button>`).join('') +
+    Object.entries(DIFFS).map(([k,d])=>`<button class="diff-chip ${k==='impossible'?'imp':''} ${lbDiff===k?'on':''}" onclick="lbDiff='${k}';renderBoardFilters();loadBoard()">${d.label}</button>`).join('');
+}
+async function loadBoard(){
+  $('lb-list').innerHTML = '<div class="lb-note" style="padding:20px">Loading…</div>';
+  $('lb-today').textContent='';
+  try {
+    const q = `${SB_URL}/rest/v1/cricket_results?mode=eq.${lbMode}&difficulty=eq.${lbDiff}`+
+              `&order=perfect.desc,trophy.desc,wins.desc,iq.desc&limit=20&select=player_name,wins,losses,trophy,perfect,iq,table_pos,created_at`;
+    const res = await fetch(q, {headers:SB_HEADERS});
+    if (!res.ok) throw new Error(res.status);
+    const rows = await res.json();
+    if (!rows.length){
+      $('lb-list').innerHTML = '<div class="lb-note" style="padding:20px">Nobody on this board yet. Set the mark.</div>';
+    } else {
+      $('lb-list').innerHTML = rows.map((r,i)=>
+        `<div class="lb-row">
+          <div class="lb-rank">${i+1}</div>
+          <div><div class="lb-nm">${String(r.player_name).replace(/[<>&"']/g,'')}</div>
+            <div class="lb-meta">IQ ${r.iq}${r.table_pos?' · finished '+r.table_pos+(r.table_pos===1?'st':r.table_pos===2?'nd':r.table_pos===3?'rd':'th'):''}</div></div>
+          <div style="text-align:right"><div class="lb-rec">${r.wins}–${r.losses}${r.trophy?' 🏆':''}${r.perfect?' 👑':''}</div></div>
+        </div>`).join('');
+    }
+    const today = new Date(); today.setHours(0,0,0,0);
+    const cres = await fetch(`${SB_URL}/rest/v1/cricket_results?created_at=gte.${today.toISOString()}&select=id`,
+      {headers:{...SB_HEADERS, 'Prefer':'count=exact', 'Range':'0-0'}});
+    const count = cres.headers.get('content-range');
+    if (count && count.includes('/')) $('lb-today').textContent = `${count.split('/')[1]} seasons played today across all boards`;
+  } catch(e){
+    $('lb-list').innerHTML = '<div class="lb-note" style="padding:20px">The scoreboard is unreachable right now.</div>';
+  }
+}
+
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){}
+  document.body.removeChild(ta);
+}
+</script>
+</body>
+</html>
